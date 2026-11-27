@@ -1,0 +1,270 @@
+<!-- date: 2026-03-18 16:35:59 +0000 -->
+<!-- name: Peter Bronez -->
+<!-- url: https://github.com/pbronez -->
+<!-- source: https://news.ycombinator.com/item?id=47427901 -->
+<p>
+  Cool idea.  It's like a recommended set of links, but integrated
+  into an interface like StumbleUpon or Kagi Small Web.
+</p>
+<!-- date: 2026-03-18 16:36:33 +0000 -->
+<!-- name: Deane Barker -->
+<!-- url: https://github.com/deanebarker -->
+<!-- source: https://news.ycombinator.com/item?id=47427911 -->
+<p>
+  Love this, but I need it to allow me to break the frame.  I found
+  some neat sites, but I need a button to open them in a new tab,
+  frame-free, if I want to.
+</p>
+<!-- date: 2026-03-18 17:28:06 +0000 -->
+<!-- name: Dreko -->
+<!-- source: https://news.ycombinator.com/item?id=47428628 -->
+<p>
+  This is really cool.  I think the idea here is fantastic!
+</p>
+<!-- date: 2026-03-18 18:52:20 +0000 -->
+<!-- name: Vydd -->
+<!-- url: https://github.com/vydd -->
+<!-- source: https://news.ycombinator.com/item?id=47429849 -->
+<p>
+  Delightful!
+</p>
+<!-- date: 2026-03-18 19:47:43 +0000 -->
+<!-- name: Inex Squirrel -->
+<!-- source: https://news.ycombinator.com/item?id=47430547 -->
+<p>
+  Very cool.  Reminds me of StumbleUpon, which I lost many hours to
+  back in the day.
+</p>
+<p>
+  The lack of curated discovery is one of the biggest gripes with
+  modern platforms.  Discovering something truly new and outside of
+  your normal interests is really difficult, and the same goes for the
+  web.  If you have a topic you want to explore it's fine, but finding
+  random things you'd never have thought of yourself is much harder.
+</p>
+<!-- date: 2026-03-18 19:55:20 +0000 -->
+<!-- name: Hamdingers -->
+<!-- source: https://news.ycombinator.com/item?id=47430640 -->
+<p>
+  This is so delightful!  I'll be deploying this and sharing a link.
+</p>
+<!-- date: 2026-03-18 21:16:40 +0000 -->
+<!-- name: Touwer -->
+<!-- source: https://news.ycombinator.com/item?id=47431544 -->
+<p>
+  Love it!
+</p>
+<!-- date: 2026-03-18 21:22:24 +0000 -->
+<!-- name: Oysters Yum -->
+<!-- source: https://news.ycombinator.com/item?id=47431589 -->
+<p>
+  StumbleUpon led to most of my interests in life, so happy for this.
+</p>
+<!-- date: 2026-03-18 21:31:38 +0000 -->
+<!-- name: Uncle Clark -->
+<!-- source: https://news.ycombinator.com/item?id=47431676 -->
+<p>
+  Hi Oysters,
+</p>
+<p>
+  Same.  Curated content narrows the scope of discovery to find
+  meaningful things.  I always look for a way to turn off that
+  "feature."  Very cool!
+</p>
+<!-- date: 2026-03-19 03:47:57 +0000 -->
+<!-- name: Tanner -->
+<!-- url: https://github.com/tannerc -->
+<!-- source: https://news.ycombinator.com/item?id=47434684 -->
+<p>
+  Wow, this is amazing!  The experience and resulting websites are
+  very refreshing.  I feel inspired.
+</p>
+<p>
+  Throwback to the StumbleUpon days.
+</p>
+<!-- date: 2026-03-19 07:39:06 +0000 -->
+<!-- name: Anonzzzies -->
+<!-- source: https://news.ycombinator.com/item?id=47436100 -->
+<p>
+  This is really great!  But my work day is ruined now.  Already found
+  so many interesting things.
+</p>
+<!-- date: 2026-03-22 16:52:38 +0000 -->
+<!-- name: Susam Pal -->
+<p>
+  Deane wrote:
+</p>
+<blockquote>
+  Love this, but I need it to allow me to break the frame.
+</blockquote>
+<p>
+  Hi Deane,
+</p>
+<p>
+  This was implemented in
+  <a href="https://codeberg.org/susam/wander/commit/f952fe4">commit f952fe4</a>.
+  If you visit <a href="{{ root }}/wander/{{ index }}">Wander Console</a>
+  now, you should see an <strong>Open</strong> button that opens the
+  recommended website in a new tab.  Thank you for the great
+  suggestion!
+</p>
+<!-- date: 2026-05-23 05:33:04 +0000 -->
+<!-- name: Expert -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/ondp5uj/ -->
+<p>
+  Really interesting idea.  I will be sure to add it on my site too.
+</p>
+<!-- date: 2026-05-23 05:57:22 +0000 -->
+<!-- name: Joan Miro -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/onds2p5/ -->
+<p>
+  Great project.  I wonder how you bypassed CORS.
+</p>
+<!-- date: 2026-05-23 06:13:58 +0000 -->
+<!-- name: Susam Pal -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/ondu18y/ -->
+<p>
+  Thank you, Joan!  Since the same-origin policy does not block the
+  loading of 'normal' web resources like JavaScript files, image
+  files, media files, etc. when loaded using the appropriate HTML
+  elements, I could load the remote consoles' <code>wander.js</code>
+  files using <code>&lt;script&gt;</code> elements.
+</p>
+<p>
+  There is in fact a related frequently asked question.  Many people
+  have asked why the data format is <code>wander.js</code> and
+  not <code>wander.json</code>.  The answer is that I could not have
+  loaded a <code>wander.json</code> file dynamically from the web
+  browser due to the same-origin policy.  But I can load
+  a <code>wander.js</code> file because JavaScript files can be loaded
+  from other origins using <code>&lt;script&gt;</code> elements.
+</p>
+<p>
+  Of course, there are ways to get around the same-origin policy
+  restriction by using a CORS proxy, or by requesting users to relax
+  their CORS policies, but not everyone has control over the web
+  server serving their website and I would rather not depend on an
+  external service for a tool that is meant to be completely
+  decentralised.
+</p>
+<p>
+  The <code>wander.js</code> files from the remote consoles are loaded
+  safely within a sandboxed <code>&lt;iframe&gt;</code>
+  using <code>&lt;script&gt;</code> elements.  The data is then passed
+  to the parent window, which then uses the data to show
+  recommendations in its main &lt;iframe&gt;.  The source code that
+  implements this can be found here, in case you would like to have a
+  look:
+  <a href="https://codeberg.org/susam/wander/src/tag/0.6.0/index.html#L558-L605">codeberg.org/susam/wander/src/tag/0.6.0/index.html</a>.
+</p>
+<!-- date: 2026-05-23 06:35:44 +0000 -->
+<!-- name: Maxim -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/ondwkdy/ -->
+<p>
+  Noice.
+</p>
+<!-- date: 2026-05-23 06:42:06 +0000 -->
+<!-- name: Three Pairs -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/onh1vsz/ -->
+<p>
+  Love it!
+</p>
+<!-- date: 2026-05-23 07:21:41 +0000 -->
+<!-- name: Niku -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/one1vqz/ -->
+<p>
+  I was a bit skeptical at first but I quickly fell in love with your
+  tool.  This is amazing!  Brings back that old internet feel.
+</p>
+<!-- date: 2026-05-23 07:24:37 +0000 -->
+<!-- name: Otter Goat -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/one27kb/ -->
+<p>
+  Awesome work.
+</p>
+<!-- date: 2026-05-23 07:32:01 +0000 -->
+<!-- name: mrtdglc -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/one31go/ -->
+<p>
+  This is cool!  Curious though, how does curation work?  Do Wander
+  node runners vote on what to show within their network?  Or is it
+  entirely "whatever is added gets shown to the network"?
+</p>
+<!-- date: 2026-05-23 08:08:07 +0000 -->
+<!-- name: UXUIDD -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/one72vq/ -->
+<p>
+  Looks like a time warp.  Back to about 25 years ago.
+</p>
+<!-- date: 2026-05-23 08:19:25 +0000 -->
+<!-- name: Susam Pal -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/one8bkg/ -->
+<p>
+  Hi mrtdglc,
+</p>
+<p>
+   While there is no explicit curation step, not everything added by
+   console owners is shown everywhere in the network.  Let me
+   elaborate with a few examples.
+</p>
+<p>
+  If you visit my <a href="{{ root }}/wander/{{ index }}.html">Wander
+  Console</a>, the pages you see there come from the part of the
+  network that is reachable from my console.  You can find an overview
+  of this reachable network by clicking <strong>Console</strong>
+  &rarr; <strong>Crawl</strong>.  Right now, it should show you that
+  59 consoles are reachable from my console and that together they
+  recommend 988 web pages.
+</p>
+<p>
+  Now compare that with another Wander Console such
+  as <a href="https://heckmeck.de/wander/">heckmeck.de/wander/</a>.
+  If you click <strong>Console</strong> &rarr; <strong>Crawl</strong>
+  there, you should find that 61 consoles are reachable from there and
+  that together they recommend 1550 web pages.
+</p>
+<p>
+  The network is not a connected graph.  Not every console is
+  reachable from every other console.  What we have instead is a
+  collection of connected components, each of which is like its own
+  neighbourhood.  So when you visit a particular console, any page
+  added to its neighbourhood could appear on that console.
+</p>
+<p>
+  Additionally, the configuration supports an ignore list that lets
+  you block your console from connecting to certain other consoles or
+  from loading certain pages.  See my <a href="{{ root
+  }}/wander/wander.js">wander.js</a> for an example of an ignore list.
+  This feature is described further in the project README here:
+  <a href="https://codeberg.org/susam/wander#customise-ignore-list">Customise
+  Ignore List</a>.
+</p>
+<!-- date: 2026-05-23 08:21:29 +0000 -->
+<!-- name: Fina -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/one8jh0/ -->
+<p>
+  StumbleUpon dying still feels like a loss.  The idea that you could
+  just fall into a random corner of the web and find something made by
+  a real person is gone from the mainstream.  Glad someone is trying
+  to bring that back.
+</p>
+<!-- date: 2026-05-23 08:47:26 +0000 -->
+<!-- name: Librarian -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/onebcan/ -->
+<p>
+  Spent around half an hour on it, really enjoyed it.
+</p>
+<!-- date: 2026-05-23 14:16:42 +0000 -->
+<!-- name: Artist Writer -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/onfl51u/ -->
+<p>
+  This is really cool!  I found someone's comic on here and it's an
+  interesting read.
+</p>
+<!-- date: 2026-05-27 06:42:53 +0000 -->
+<!-- name: Brew Them All -->
+<!-- source: https://www.reddit.com/r/webdev/comments/1tl7461/comment/oo4hahs/ -->
+<p>
+  This is the coolest online thing I've seen in a decade and I'm not
+  even hyperboling.  Looks technically very solid as well.
+</p>
