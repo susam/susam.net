@@ -89,8 +89,7 @@
                  (when (string/= (aget "url" params) "")
                    (format s "<!-- url: ~a -->~%" (aget "url" params)))
                  (format s "~a~%" (aget "comment" params))))
-         (filename (format nil "~acomment_~a_~a_~a.txt" directory
-                           (aget "slug" params)
+         (filename (format nil "~acomment_~a_~a.txt" directory
                            (time-based-filename time-string)
                            (random 1000000))))
     (write-file filename text)))
