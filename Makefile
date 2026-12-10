@@ -140,6 +140,7 @@ rm: checkroot
 cu: checkroot
 	git checkout cu
 	git reset --hard HEAD~5
+	git clean -fd
 	git pull origin cu
 	make live
 
