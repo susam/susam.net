@@ -811,6 +811,14 @@
   "Remove items that have any key from the given keys set to yes."
   (remove-if (lambda (item) (some (lambda (key) (yes-p (aget key item))) keys)) items))
 
+(defun hidden-p (item)
+  "Check if item is hidden."
+  (member "hide" (csv-split (aget "zone" item)) :test #'string=))
+
+(defun remove-hidden (items)
+  "Remove hidden items."
+  (remove-if #'hidden-p items))
+
 (defun select-if-zone (docs zone)
   "Select documents that belong to the given zone."
   (select-if (lambda (doc) (doc-in-zone-p doc zone)) docs))
@@ -864,7 +872,7 @@
            (aget "doc-path" disc-doc)))
     (aput "import" (aget "import" on-doc) disc-doc)
     (aput "tex" (aget "tex" on-doc) disc-doc)
-    (aput "on-hidden" (aget "hide" on-doc) disc-doc)
+    (aput "on-hidden" (if (hidden-p on-doc) "yes" "no") disc-doc)
     (aput "on-path" (aget "neat-path" on-doc) disc-doc)
     (aput "on-title" (aget "title" on-doc) disc-doc)
     (aput "title" (fstr "Comments on ~a" (aget "title" on-doc)) disc-doc))
@@ -1438,9 +1446,9 @@
     (setf cm-docs (append (mapp #'fill-disc-doc disc-docs ccslug-map)
                           (mapp #'fill-talk-doc talk-docs)))
     (setf cm-docs (mapp #'fill-cm-doc cm-docs params))
-    (setf listed-docs
-          (remove-if-keys (append pp-docs (select-of-types fancy-docs "aux")
-                                  (select-of-types cm-docs "talk")) "hide"))
+    (setf listed-docs (remove-hidden (append pp-docs
+                                             (select-of-types fancy-docs "aux")
+                                             (select-of-types cm-docs "talk"))))
     (setf tag-map (make-tag-map listed-docs))
     (setf tag-count-pairs (sort-tag-count-pairs tag-map))
     ;; Fill imports.

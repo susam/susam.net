@@ -20,7 +20,6 @@ headers and use them in this order:
   - `import`
   - `tex`
   - `toc`
-  - `hide`
   - `draft`
   - `update`
   - `cslug` or `ccslug`
