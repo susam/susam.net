@@ -458,8 +458,8 @@
           ;; Auxilliary files
           ((string-ends-with ".aux.html" basename)
            (aput "doc-type" "aux" doc)
-           (aput "doc-path" (doc-path src-path src-dir) doc)
-           (setf doc (nconc doc (read-content (read-file src-path)))))
+           (setf doc (nconc doc (read-content (read-file src-path))))
+           (aput "doc-path" (aget "doc" doc) doc))
           ;; CSS files.
           ((string-ends-with ".css.css" basename)
            (aput "doc-type" "css" doc)

@@ -16,6 +16,7 @@ For all document types, put optional headers after the required
 headers and use them in this order:
 
   - `subtitle`
+  - `doc`
   - `zone`
   - `import`
   - `tex`
