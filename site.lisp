@@ -811,13 +811,13 @@
   "Remove items that have any key from the given keys set to yes."
   (remove-if (lambda (item) (some (lambda (key) (yes-p (aget key item))) keys)) items))
 
-(defun hidden-p (item)
-  "Check if item is hidden."
-  (member "hide" (csv-split (aget "zone" item)) :test #'string=))
+(defun scoped-p (doc scopes)
+  "Check if the document has one of the given scopes."
+  (member (aget "scope" doc) scopes :test #'string=))
 
-(defun remove-hidden (items)
-  "Remove hidden items."
-  (remove-if #'hidden-p items))
+(defun remove-scoped (docs &rest scopes)
+  "Remove documents with any of the given scopes."
+  (remove-if (lambda (doc) (scoped-p doc scopes)) docs))
 
 (defun select-if-zone (docs zone)
   "Select documents that belong to the given zone."
@@ -872,7 +872,7 @@
            (aget "doc-path" disc-doc)))
     (aput "import" (aget "import" on-doc) disc-doc)
     (aput "tex" (aget "tex" on-doc) disc-doc)
-    (aput "on-hidden" (if (hidden-p on-doc) "yes" "no") disc-doc)
+    (aput "on-hidden" (if (scoped-p on-doc '("hide" "feed")) "yes" "no") disc-doc)
     (aput "on-path" (aget "neat-path" on-doc) disc-doc)
     (aput "on-title" (aget "title" on-doc) disc-doc)
     (aput "title" (fstr "Comments on ~a" (aget "title" on-doc)) disc-doc))
@@ -1424,16 +1424,25 @@
          (docs (mapp #'fill-path (find-docs "content/tree/") params))
          (fancy-docs (select-of-types docs "aux" "page" "post" "talk"))
          (fancy-docs (mapp #'fill-fancy-doc fancy-docs params))
-         (listed-docs)
          (pp-docs (select-of-types fancy-docs "page" "post"))
          (disc-docs (select-of-types docs "disc"))
          (talk-docs (select-of-types fancy-docs "talk"))
          (ccslug-map (make-ccslug-map (select-of-types docs "aux" "page" "post")))
          (doc-path-map (make-doc-path-map docs))
-         (tag-map)
-         (tag-count-pairs)
          (cm-docs (append disc-docs talk-docs))
          (cm-map (make-cm-map cm-docs))
+         (pp-docs (mapp #'fill-pp-doc pp-docs cm-map zones params))
+         (cm-docs (append (mapp #'fill-disc-doc disc-docs ccslug-map)
+                          (mapp #'fill-talk-doc talk-docs)))
+         (cm-docs (mapp #'fill-cm-doc cm-docs params))
+         (listing-docs (append pp-docs
+                               (select-of-types fancy-docs "aux")
+                               (select-of-types cm-docs "talk")))
+         (listed-docs (remove-scoped listing-docs "hide" "feed"))
+         (feeder-docs (remove-scoped listing-docs "hide" "list"))
+         (tag-map (make-tag-map listed-docs))
+         (tag-count-pairs (sort-tag-count-pairs tag-map))
+         (feed-tag-map (make-tag-map feeder-docs))
          (cm-all-blocks))
     (validate-required-params fancy-docs)
     (validate-unique-dates fancy-docs)
@@ -1441,16 +1450,6 @@
     ;; Set up dependencies.
     (remove-directory (aget "pub" params))
     (copy-directory "_fs/pub/" (aget "pub" params))
-    ;; Fill documents.
-    (setf pp-docs (mapp #'fill-pp-doc pp-docs cm-map zones params))
-    (setf cm-docs (append (mapp #'fill-disc-doc disc-docs ccslug-map)
-                          (mapp #'fill-talk-doc talk-docs)))
-    (setf cm-docs (mapp #'fill-cm-doc cm-docs params))
-    (setf listed-docs (remove-hidden (append pp-docs
-                                             (select-of-types fancy-docs "aux")
-                                             (select-of-types cm-docs "talk"))))
-    (setf tag-map (make-tag-map listed-docs))
-    (setf tag-count-pairs (sort-tag-count-pairs tag-map))
     ;; Fill imports.
     (setf pp-docs (mapp #'fill-head pp-docs layouts "" params))
     (setf cm-docs (mapp #'fill-head cm-docs layouts "comment.css" params))
@@ -1468,8 +1467,8 @@
     (mapp #'render-zone zones doc-path-map listed-docs layouts params)
     (render-tag-index tag-count-pairs layouts params)
     (mapp #'render-tag-page tag-count-pairs tag-map (aget "tags" config) layouts params)
-    (mapp #'render-tag-feed tag-count-pairs tag-map (aget "tags" config) layouts params)
-    (render-feed listed-docs layouts params)
+    (mapp #'render-tag-feed tag-count-pairs feed-tag-map (aget "tags" config) layouts params)
+    (render-feed feeder-docs layouts params)
     ;; Copy raw files.
     (mapp #'copy-doc (select-of-types docs "raw"))
     (make-ls (aget "pub" params) (aget "pub" params) layouts params)))

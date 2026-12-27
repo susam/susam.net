@@ -18,6 +18,7 @@ headers and use them in this order:
   - `subtitle`
   - `doc`
   - `zone`
+  - `scope`
   - `import`
   - `tex`
   - `toc`
