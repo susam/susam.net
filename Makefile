@@ -384,7 +384,7 @@ refs: rmfs fs
 # -------------------
 
 clean:
-	rm -f dist.diff site.diff run.log
+	rm -f dist.diff site.diff dist.log run.log
 	rm -rf _new/
 
 clear: clean
