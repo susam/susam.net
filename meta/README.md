@@ -18,13 +18,10 @@ headers and use them in this order:
   - `subtitle`
   - `doc`
   - `zone`
-  - `scope`
   - `import`
-  - `tex`
-  - `toc`
-  - `draft`
   - `update`
   - `cslug` or `ccslug`
+  - `opt`
 
 The `.talk.html` documents may use the same headers except `date`.
 Their date is provided by the first comment block, not by a document
@@ -43,3 +40,15 @@ in this order:
   - `source`
 
 Omit `url` or `source` when they do not apply.
+
+
+Option Header
+-------------
+
+For the `opt` header, put the enabled options in this order:
+
+  - `tex`
+  - `ntoc`
+  - `nofeed`
+  - `nolist`
+  - `draft`

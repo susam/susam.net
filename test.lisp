@@ -610,26 +610,26 @@ Foo
 
 (test-case render-head-html-css
   (let ((s "  <link rel=\"stylesheet\" href=\"css/foo.css\">~%"))
-    (assert (string= (head-html '("foo.css") "" nil "no")
+    (assert (string= (head-html '("foo.css") "" nil nil)
                      (fstr s)))))
 
 (test-case render-head-html-js
-  (assert (string= (head-html '("foo.js") "" nil "no")
+  (assert (string= (head-html '("foo.js") "" nil nil)
                    (fstr "  <script src=\"js/foo.js\"></script>~%"))))
 
 (test-case render-head-html-css-root
   (let ((s "  <link rel=\"stylesheet\" href=\"../css/foo.css\">~%"))
-    (assert (string= (head-html '("foo.css") "../" nil "no")
+    (assert (string= (head-html '("foo.css") "../" nil nil)
                      (fstr s)))))
 
 (test-case render-head-html-js-root
   (let ((s "  <script src=\"../js/foo.js\"></script>~%"))
-    (assert (string= (head-html '("foo.js") "../" nil "no")
+    (assert (string= (head-html '("foo.js") "../" nil nil)
                      (fstr s)))))
 
 (test-case render-head-html-js-css
   (assert (string=
-           (head-html '("foo.css" "bar.js" "baz.css" "qux.js") "" nil "no")
+           (head-html '("foo.css" "bar.js" "baz.css" "qux.js") "" nil nil)
            "  <link rel=\"stylesheet\" href=\"css/foo.css\">
   <script src=\"js/bar.js\"></script>
   <link rel=\"stylesheet\" href=\"css/baz.css\">

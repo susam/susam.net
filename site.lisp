@@ -350,7 +350,6 @@
       (err "Document ~a cannot have both cslug and ccslug"
            (aget "doc-path" doc)))))
 
-
 ;;; Content Parsers
 ;;; ---------------
 
@@ -386,6 +385,13 @@
       (push (cons key val) headers))
     (values headers next-index)))
 
+(defun fill-list-headers (doc)
+  "Split comma-separated header values into lists."
+  (dolist (key '("import" "opt" "tag" "zone"))
+    (when (aget key doc)
+      (aset key (string-split (aget key doc) ", ") doc)))
+  doc)
+
 (defun read-block (text start-index)
   "Read a single block from a multi-block content file."
   (let ((start-token "<!-- ")  ; Header delimiter.
@@ -414,7 +420,7 @@
     (multiple-value-bind (headers next-index) (read-headers text 0)
       (setf doc (append headers doc))
       (aput "body" (subseq text next-index) doc))
-    doc))
+    (fill-list-headers doc)))
 
 (defun read-multi-content (text)
   "Read a multi-block content file."
@@ -429,7 +435,7 @@
     ;; Date of the first block becomes the document date.
     (aput "date" (aget "date" (car blocks)) doc)
     (aput "blocks" blocks doc)
-    doc))
+    (fill-list-headers doc)))
 
 
 ;;; Document Finder
@@ -544,22 +550,23 @@
             (t
              (err "Unknown import type ~a" name)))
       (push html snippets))
-    (when (string= tex "yes")
+    (when tex
       (push (render (aget "katex" layouts) (list (cons "root" root))) snippets))
     (join-string-list (reverse snippets))))
 
-(defun csv-split (csv)
-  "Convert comma-separated values to a list of strings."
-  (string-split csv ", "))
+(defun opt-p (doc &rest opts)
+  "Check if any of the given options are set on the document."
+  (let ((doc-opts (aget "opt" doc)))
+    (some (lambda (opt) (member opt doc-opts :test #'string=)) opts)))
 
 (defun fill-head (doc layouts extra-imports params)
   "Insert head parameter into the given document."
-  (aput "head" (head-html (append (csv-split (aget "import" params))
-                                  (csv-split (aget "import" doc))
-                                  (csv-split extra-imports))
+  (aput "head" (head-html (append (aget "import" params)
+                                  (aget "import" doc)
+                                  extra-imports)
                           (aget "root" doc)
                           layouts
-                          (aget "tex" doc))
+                          (opt-p doc "tex"))
         doc)
   doc)
 
@@ -613,7 +620,7 @@
 (defun zone-link (doc zones params)
   "Create HTML for zone link for the given document."
   (let* ((zone-key (find-if (lambda (key) (find key zones :key #'first :test #'string=))
-                            (csv-split (aget "zone" doc))))
+                            (aget "zone" doc)))
          (zone (find zone-key zones :key #'first :test #'string=)))
     ;; If zone-link-text is set, create zone-link.
     (if (fourth zone)
@@ -703,10 +710,10 @@
 
 (defun fill-fancy-doc (doc params)
   "Insert parameters required for rendering/listing fancy documents."
-  (aput "draft-mark" (if (aget "draft" doc) " [draft]" "") doc)
+  (aput "draft-mark" (if (opt-p doc "draft") " [draft]" "") doc)
   (aput "short-date" (short-date (aget "date" doc)) doc)
   (aput "iso-date" (iso-date (aget "date" doc)) doc)
-  (let ((tags (csv-split (aget "tag" doc))))
+  (let ((tags (aget "tag" doc)))
     (aput "tags-for-page" (format-tags tags 2 (aget "root" doc)) doc)
     (aput "tags-for-list" (format-tags tags 4 "") doc)
     (aput "tags-for-feed" (xml-escape (format-tags tags 2 (aget "site-url" params))) doc))
@@ -720,10 +727,9 @@
                     (aget "slug" doc)))
          (cm-doc (hget cslug cm-map))
          (cm-path (if cm-doc (aget "neat-path" cm-doc) "cm/none.html"))
-         (toc (aget "toc" doc))
          (update (aget "update" doc)))
     (aput "cm-path" cm-path doc)
-    (aput "toc" (toc-html (aget "body" doc) (string= toc "num")) doc)
+    (aput "toc" (toc-html (aget "body" doc) (opt-p doc "ntoc")) doc)
     (aput "update-mark" (if update (update-mark update) "") doc))
   doc)
 
@@ -770,7 +776,7 @@
     (when (member doc-type '("page" "post") :test #'string=)
       (setf rendered-body (refine-headings rendered-body)))
     ;; Slurp punctuation in TeX markups.
-    (when (string= (aget "tex" doc) "yes")
+    (when (opt-p doc "tex")
       (setf rendered-body (refine-tex rendered-body)))
     rendered-body))
 
@@ -797,33 +803,21 @@
   (let ((key (first zone)))
     (or (and (string-ends-with "/" key)
              (string-starts-with key (aget "doc-path" doc)))
-        (member key (csv-split (aget "zone" doc)) :test #'string=))))
+        (member key (aget "zone" doc) :test #'string=))))
 
 (defun sort-by-date (items)
   "Sort items in chronological order."
   (sort items (lambda (x y) (string< (aget "date" x) (aget "date" y)))))
 
-(defun yes-p (string)
-  "Check if the given string has the value 'yes'."
-  (string= string "yes"))
-
-(defun remove-if-keys (items &rest keys)
-  "Remove items that have any key from the given keys set to yes."
-  (remove-if (lambda (item) (some (lambda (key) (yes-p (aget key item))) keys)) items))
-
-(defun scoped-p (doc scopes)
-  "Check if the document has one of the given scopes."
-  (member (aget "scope" doc) scopes :test #'string=))
-
-(defun remove-scoped (docs &rest scopes)
-  "Remove documents with any of the given scopes."
-  (remove-if (lambda (doc) (scoped-p doc scopes)) docs))
+(defun remove-if-opt (docs &rest opts)
+  "Remove documents with any of the given options set."
+  (remove-if (lambda (doc) (apply #'opt-p doc opts)) docs))
 
 (defun select-if-zone (docs zone)
   "Select documents that belong to the given zone."
   (select-if (lambda (doc) (doc-in-zone-p doc zone)) docs))
 
-(defun select-of-types (docs &rest types)
+(defun select-if-type (docs &rest types)
   "Select documents that match the given types."
   (select-if (lambda (doc)
                (member (aget "doc-type" doc) types :test #'string=)) docs))
@@ -847,8 +841,8 @@
          (cm-url (if (string= cm-name author)
                      (aget "site-url" params)
                      (aget "url" blk))))
-    (when (string= tex "yes")
-      (aput "tex" "yes" blk))
+    (when tex
+      (aput "opt" '("tex") blk))
     (aput "cm-author" (if cm-url (fstr "<a href=\"~a\">~a</a>" cm-url cm-name) cm-name) blk)
     (aput "cm-class" (if (string= cm-name author) "author" "visitor") blk)
     (aput "cm-long-date" (long-date date) blk))
@@ -858,7 +852,7 @@
   "Insert parameters into a comment document."
   (let ((blocks (aget "blocks" doc)))
     (setf blocks (number-blocks blocks "cm-fserial"))
-    (setf blocks (mapp #'fill-cm-block blocks params (aget "tex" doc)))
+    (setf blocks (mapp #'fill-cm-block blocks params (opt-p doc "tex")))
     (aset "blocks" blocks doc)
     (aput "cm-count" (length blocks) doc))
   doc)
@@ -871,10 +865,9 @@
       (err "No subject document found for discussion document ~a"
            (aget "doc-path" disc-doc)))
     (aput "import" (aget "import" on-doc) disc-doc)
-    (aput "tex" (aget "tex" on-doc) disc-doc)
-    (aput "on-hidden" (if (scoped-p on-doc '("hide" "feed")) "yes" "no") disc-doc)
     (aput "on-path" (aget "neat-path" on-doc) disc-doc)
     (aput "on-title" (aget "title" on-doc) disc-doc)
+    (aput "opt" (aget "opt" on-doc) disc-doc)
     (aput "title" (fstr "Comments on ~a" (aget "title" on-doc)) disc-doc))
   disc-doc)
 
@@ -887,16 +880,14 @@
 (defun collect-cm-blocks (cm-docs)
   "Collect all blocks from the given comment documents."
   (let ((blocks))
-    (dolist (cm-doc cm-docs)
+    (dolist (cm-doc (remove-if-opt cm-docs "nolist"))
       (dolist (blk (aget "blocks" cm-doc))
-        (aput "on-hidden" (aget "on-hidden" cm-doc) blk)
         (aput "cm-page-path" (aget "neat-path" cm-doc) blk)
         (aput "on-path" (or (aget "on-path" cm-doc)
                             (aget "neat-path" cm-doc)) blk)
         (aput "on-title" (or (aget "on-title" cm-doc)
                              (aget "title" cm-doc)) blk)
         (push blk blocks)))
-    (setf blocks (remove-if-keys blocks "on-hidden"))
     (setf blocks (sort-by-date blocks))
     (number-blocks blocks "cm-gserial")))
 
@@ -932,12 +923,12 @@
   (dolist (cm-doc (list (list (cons "blocks" (reverse all-blocks))
                               (cons "doc-path" "cm/index.html")
                               (cons "title" "All Comments")
-                              (cons "tex" "yes"))
+                              (cons "opt" '("tex")))
                         (list (cons "blocks" nil)
                               (cons "doc-path" "cm/none.html")
                               (cons "title" "No Comments"))))
     (setf cm-doc (fill-path cm-doc params))
-    (setf cm-doc (fill-head cm-doc layouts "comment.css" params))
+    (setf cm-doc (fill-head cm-doc layouts '("comment.css") params))
     (render-cm-doc cm-doc layouts params)))
 
 
@@ -951,7 +942,7 @@
 (defun render-list (docs vdoc list-layout item-layout params &optional layouts)
   "Render and write a page containing a list of documents."
   (setf vdoc (fill-path vdoc params))
-  (setf vdoc (fill-head vdoc layouts "" params))
+  (setf vdoc (fill-head vdoc layouts nil params))
   (let* ((rendered-items (mapp #'render-item docs item-layout
                                (aget "root" vdoc) params))
          (body-params (list (cons "body" (join-string-list rendered-items))))
@@ -968,11 +959,11 @@
   "Group pages by tags; return a map of tags and page lists."
   (let ((tag-map (hmake)))
     (dolist (doc docs)
-      (dolist (tag (csv-split (aget "tag" doc)))
+      (dolist (tag (aget "tag" doc))
         (hpush tag doc tag-map)))
     tag-map))
 
-(defun sort-tag-count-pairs (tag-map)
+(defun sort-tags-by-count (tag-map)
   "Return keys sorted by their list-value lengths in descending order."
   (let (pairs)
     (maphash (lambda (k v) (push (cons k (length v)) pairs)) tag-map)
@@ -1028,7 +1019,7 @@
 (defun render-tag-feed (tag-count tag-map tag-titles layouts params)
   "Render the Atom feed for one tag."
   (let* ((name (car tag-count))
-         (docs (remove-if-keys (hget name tag-map) "draft"))
+         (docs (hget name tag-map))
          (docs (reverse (last-n 20 (sort-by-date (copy-list docs)))))
          (docs (mapp #'fill-feed-doc docs params))
          (path (fstr "tag/~a.xml" (tag-slug name)))
@@ -1045,8 +1036,7 @@
 
 (defun render-feed (docs layouts params)
   "Render the site-wide Atom feed."
-  (let* ((docs (remove-if-keys docs "draft"))
-         (docs (select-if (lambda (doc) (string>= (aget "date" doc) "2026-05-03")) docs))
+  (let* ((docs (select-if (lambda (doc) (string>= (aget "date" doc) "2026-05-03")) docs))
          (docs (reverse (last-n 20 (sort-by-date (copy-list docs)))))
          (docs (mapp #'fill-feed-doc docs params))
          (updated (if docs (aget "iso-date" (first docs)) "1970-01-01T00:00:00Z"))
@@ -1321,8 +1311,8 @@
          (vdoc (list (cons "doc-path" doc-path)
                      (cons "title" title)
                      (cons "subtitle" "")
-                     (cons "import" "extra.css, meet.css")
-                     (cons "tex" "yes")
+                     (cons "import" '("extra.css" "meet.css"))
+                     (cons "opt" '("tex"))
                      (cons "track-name" (if slug name "club"))
                      (cons "other-tracks" (meet-tracks-html slug tracks))
                      (cons "total-count" past-count)
@@ -1413,7 +1403,7 @@
   "Generate website."
   (let* ((config (read-list "config.lisp"))
          (params (list (cons "index" "")
-                       (cons "import" "main.css")
+                       (cons "import" '("main.css"))
                        (cons "pub" "_site/")
                        (cons "year" (nth-value 5 (get-decoded-time)))
                        (cons "zone-link" "")))
@@ -1422,12 +1412,12 @@
          (layouts (mapp #'fill-layout raw-layouts raw-layouts))
          (zones (aget "zones" config))
          (docs (mapp #'fill-path (find-docs "content/tree/") params))
-         (fancy-docs (select-of-types docs "aux" "page" "post" "talk"))
+         (fancy-docs (select-if-type docs "aux" "page" "post" "talk"))
          (fancy-docs (mapp #'fill-fancy-doc fancy-docs params))
-         (pp-docs (select-of-types fancy-docs "page" "post"))
-         (disc-docs (select-of-types docs "disc"))
-         (talk-docs (select-of-types fancy-docs "talk"))
-         (ccslug-map (make-ccslug-map (select-of-types docs "aux" "page" "post")))
+         (pp-docs (select-if-type fancy-docs "page" "post"))
+         (disc-docs (select-if-type docs "disc"))
+         (talk-docs (select-if-type fancy-docs "talk"))
+         (ccslug-map (make-ccslug-map (select-if-type docs "aux" "page" "post")))
          (doc-path-map (make-doc-path-map docs))
          (cm-docs (append disc-docs talk-docs))
          (cm-map (make-cm-map cm-docs))
@@ -1436,13 +1426,13 @@
                           (mapp #'fill-talk-doc talk-docs)))
          (cm-docs (mapp #'fill-cm-doc cm-docs params))
          (listing-docs (append pp-docs
-                               (select-of-types fancy-docs "aux")
-                               (select-of-types cm-docs "talk")))
-         (listed-docs (remove-scoped listing-docs "hide" "feed"))
-         (feeder-docs (remove-scoped listing-docs "hide" "list"))
-         (tag-map (make-tag-map listed-docs))
-         (tag-count-pairs (sort-tag-count-pairs tag-map))
+                               (select-if-type fancy-docs "aux")
+                               (select-if-type cm-docs "talk")))
+         (listed-docs (remove-if-opt listing-docs "nolist"))
+         (feeder-docs (remove-if-opt listing-docs "nofeed" "draft"))
+         (list-tag-map (make-tag-map listed-docs))
          (feed-tag-map (make-tag-map feeder-docs))
+         (tag-count-pairs (sort-tags-by-count list-tag-map))
          (cm-all-blocks))
     (validate-required-params fancy-docs)
     (validate-unique-dates fancy-docs)
@@ -1451,12 +1441,12 @@
     (remove-directory (aget "pub" params))
     (copy-directory "_fs/pub/" (aget "pub" params))
     ;; Fill imports.
-    (setf pp-docs (mapp #'fill-head pp-docs layouts "" params))
-    (setf cm-docs (mapp #'fill-head cm-docs layouts "comment.css" params))
+    (setf pp-docs (mapp #'fill-head pp-docs layouts nil params))
+    (setf cm-docs (mapp #'fill-head cm-docs layouts '("comment.css") params))
     (setf cm-all-blocks (collect-cm-blocks cm-docs))
     ;; Render output documents.
-    (mapp #'render-doc (select-of-types docs "css") layouts (aget "style" config))
-    (mapp #'render-doc (select-of-types docs "xsl") layouts (xsl-params params))
+    (mapp #'render-doc (select-if-type docs "css") layouts (aget "style" config))
+    (mapp #'render-doc (select-if-type docs "xsl") layouts (xsl-params params))
     (mapp #'render-doc pp-docs layouts params)
     (mapp #'render-cm-doc cm-docs layouts params)
     (render-cm-vdocs cm-all-blocks layouts params)
@@ -1466,11 +1456,11 @@
     (render-all-page listed-docs layouts params)
     (mapp #'render-zone zones doc-path-map listed-docs layouts params)
     (render-tag-index tag-count-pairs layouts params)
-    (mapp #'render-tag-page tag-count-pairs tag-map (aget "tags" config) layouts params)
+    (mapp #'render-tag-page tag-count-pairs list-tag-map (aget "tags" config) layouts params)
     (mapp #'render-tag-feed tag-count-pairs feed-tag-map (aget "tags" config) layouts params)
     (render-feed feeder-docs layouts params)
     ;; Copy raw files.
-    (mapp #'copy-doc (select-of-types docs "raw"))
+    (mapp #'copy-doc (select-if-type docs "raw"))
     (make-ls (aget "pub" params) (aget "pub" params) layouts params)))
 
 (when *site-mode*

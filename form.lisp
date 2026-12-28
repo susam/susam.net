@@ -112,7 +112,7 @@
      (aput "year" (nth-value 5 (get-decoded-time)) ,params)
      (aput "neat-url" (fstr "https://susam.net~a" (hunchentoot:request-uri*)) ,params)
      (aput "head" (head-html '("main.css" "form.css")
-                              (aget "root" ,params) nil "no") ,params)
+                              (aget "root" ,params) nil nil) ,params)
      (setf params (append (aget "params" (read-list "config.lisp"))
                           params))))
 
