@@ -47,7 +47,7 @@ help:
 	@echo '  fs                Download file store.'
 	@echo '  rmfs              Remove the downloaded file store.'
 	@echo '  refs              Remove and redownload the file store.'
-	@echo '  dist              Generate website for distribution as zip/tarball.'
+	@echo '  dist              Generate a distributable website.'
 	@echo '  serve             Serve _site/ directory via a local HTTP server.'
 	@echo '  deep              Put website in a directory deeply nested within _site/.'
 	@echo
@@ -59,11 +59,12 @@ help:
 	@echo '  ref               Create reference directories for the current website.'
 	@echo '  diff              Create new websites and compare against reference directories.'
 	@echo '  profile           Profile website generation.'
-	@echo '  run-site          Serve website locally via a local HTTP server.'
-	@echo '  run-dist          Serve distribution locally via a local HTTP server.'
-	@echo '  run-site-deep     Serve website from a subdirectory path.'
-	@echo '  run-dist-deep     Serve distribution from a subdirectory path.'
-	@echo '  run-form          Run form application locally.'
+	@echo '  run-site          Build and serve the website locally.'
+	@echo '  run-dist          Build and serve the distributable website locally.'
+	@echo '  run-site-deep     Build and serve the website from a subdirectory.'
+	@echo '  run-dist-deep     Build and serve the distributable website from a subdirectory.'
+	@echo '  serve-form        Run the form application locally.'
+	@echo '  view-feed         Open web feeds in Firefox.'
 	@echo
 	@echo 'Checks to run in development environment:'
 	@echo '  test              Test the Common Lisp program.'
@@ -442,6 +443,9 @@ serve-form: site
 	CL_SOURCE_REGISTRY="/opt/cl/form//" \
 	ASDF_OUTPUT_TRANSLATIONS="/opt/cl/:~/cache/cl/" \
 	sbcl --load form.lisp
+
+view-feed:
+	open -a Firefox _site/feed.xml _site/tag/lisp.xml
 
 ls-unlist:
 	grep -r 'unlist:' content

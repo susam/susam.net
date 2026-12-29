@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet href="{{ root }}feed.xsl" type="text/xsl"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>{{ title }}</title>
   <subtitle>{{ description }}</subtitle>
@@ -7,5 +6,8 @@
   <link href="{{ neat-url }}" rel="self"/>
   <id>{{ feed-id }}</id>
   <updated>{{ iso-date }}</updated>
-  <author><name>{{ author }}</name></author>
-{{ body }}</feed>
+  <author>
+    <name>{{ author }}</name>
+  </author>
+{{ body }}  <script xmlns="http://www.w3.org/1999/xhtml" src="{{ root }}feed.js"></script>
+</feed>
