@@ -1,0 +1,213 @@
+<!-- date: 2026-12-30 -->
+<!-- title: Dec '26 Notes -->
+<!-- tag: Notes, LaTeX, FFmpeg, Linux -->
+<!-- uuid: 6246de02-7478-47f0-9ecc-a33232447999 -->
+<!-- zone: alt -->
+<!-- import: extra.css -->
+<!-- draft: yes -->
+<p>
+  Hello!  After a long break from blogging, I am back with
+  my <a href="tag/notes.html">monthly notes</a>.  My last notes were
+  posted in <a href="26d.html">April</a> this year.  Then I got very
+  busy with my academic studies and had no time for blogging.  After
+  completing the academic work, I decided to improve the Common Lisp
+  program that renders this website.  That, unfortunately, took much
+  longer than I expected.  I eventually completed that work earlier
+  this month, so now I am back with this monthly update.
+</p>
+{{ toc }}
+<h2 id="academics">Academics</h2>
+<p>
+  As I mentioned earlier, I was quite busy with my academic studies
+  after April.  My dissertation for my Master of Science in
+  Mathematics was due in May 2026.  I had been working quite hard on
+  it since October 2025.  I completed my dissertation successfully
+  this year and earned my Master of Science in Mathematics.
+</p>
+<p>
+  I have a full-time job entirely unrelated to academics.  So I was
+  doing this course as a hobby in my spare time.  The course involved
+  completing six modules, the last of which was the dissertation.
+  Since I was doing this during my spare time, I did only one module
+  each year.  After six long years, I was finally able to complete
+  this hobby project and earn my degree.
+</p>
+<p>
+  I have written a lot more details about this master's programme
+  here: <a href="msc-maths.html">Six Years of Mathematics</a>.
+</p>
+<h2 id="latex-chapter-heading-patches">LaTeX Chapter Heading Patches</h2>
+<p>
+  I often write technical and academic notes using LaTeX.  I typically
+  typset them using the LaTeX <code>report</code> class with
+  the <code>a5paper</code> option.  I find the A5 size quite
+  convenient while reading the rendered documents on laptops as mobile
+  phones.  Being able to read the documents conveniently on mobile
+  phones is quite important to me because I often review these
+  documents while I am travelling.
+</p>
+<p>
+  The <code>report</code> class leaves a lot of vertical space around
+  the chapter titles.  While this looks really good in A4 documents,
+  it feels like a waste of precious vertical space in A5 documents.
+  To make good use of this vertical space, I have recently begun using
+  following snippet to make the chapter headings more compact.
+</p>
+<pre>
+<code>\makeatletter
+\patchcmd{\@makechapterhead}{50\p@}{-40pt}{}{}
+\patchcmd{\@makechapterhead}{20\p@}{10pt}{}{}
+\patchcmd{\@makechapterhead}{40\p@}{20pt}{}{}
+\patchcmd{\@makeschapterhead}{50\p@}{-40pt}{}{}
+\patchcmd{\@makeschapterhead}{40\p@}{20pt}{}{}
+\makeatother</code>
+</pre>
+<p>
+  The first three patches to <code>\@makechapterhead</code> reduce the
+  space before the chapter number, between the chapter number and
+  title and after the chapter title respectively.  Similarly, the last
+  two patches to <code>\@makeschapterhead</code> reduce the space
+  before and after the title of an unnumbered chapter.  This takes
+  care of unnumbered chapters created explicitly with
+  <code>\chapter*</code> as well as the automatically generated
+  headings such as those for the table of contents, list of figures
+  and list of tables.  Here are a few minimal and complete documents
+  if you want to experiment with the above patches:
+</p>
+<ul>
+  <li>
+    <a href="fs/lab/tex/a5-chapter-head-patch/a5-chapter-head-default.tex">a5-chapter-head-default.tex</a>
+  </li>
+  <li>
+    <a href="fs/lab/tex/a5-chapter-head-patch/a5-chapter-head-default.pdf">a5-chapter-head-default.pdf</a>
+  </li>
+  <li>
+    <a href="fs/lab/tex/a5-chapter-head-patch/a5-chapter-head-patch.tex">a5-chapter-head-patch.tex</a>
+  </li>
+  <li>
+    <a href="fs/lab/tex/a5-chapter-head-patch/a5-chapter-head-patch.pdf">a5-chapter-head-patch.pdf</a>
+  </li>
+</ul>
+<h2 id="creating-sine-wave-mp3">Creating a Sine Wave MP3</h2>
+<p>
+  Here is a little command to create a two-second MP3 file containing
+  a sine wave for the concert A note (i.e. the musical note
+  A<sub>4</sub>):
+</p>
+<pre><code>ffmpeg -y -f lavfi -i sine=440 -t 2 a.mp3</code></pre>
+<p>
+  This is a convenient way to create a test MP3 file from scratch.
+  In fact, we'll use this file in the next section to demonstrate how
+  to set ID3 tags using FFmpeg.
+</p>
+<h2 id="minimal-id3-tags">Minimal ID3v2.3 Tags</h2>
+<p>
+  Recently, I was going through some MP3s with old piano recordings.
+  I realised that these MP3s had too many ID3 tags including several
+  duplicates.  When I decided to clean them up, I discovered that I
+  don't need any special software to edit the ID3 tags.  Good old
+  FFmpeg can do the job just fine.  Here is an example:
+</p>
+<pre><code>ffmpeg -y -i a.mp3 \
+       -map 0:a \
+       -c copy \
+       -map_metadata -1 \
+       -map_chapters -1 \
+       -bitexact \
+       -id3v2_version 3 \
+       -metadata title='Concert A' \
+       -metadata artist='J. Doe' \
+       -metadata date='2001' \
+       out.mp3</code></pre>
+<p>
+  Here is how the ID3 tags look:
+</p>
+<pre><samp>$ <kbd>ffprobe -v error -show_entries format_tags out.mp3</kbd>
+[FORMAT]
+TAG:title=Concert A
+TAG:artist=J. Doe
+TAG:date=2001
+[/FORMAT]</samp></pre>
+<pre><samp>$ <kbd>exiftool -a -G0:1:2:3:4:5:6:7 -ID3:all out.mp3</kbd>
+[ID3:ID3v2_3:Audio:Main:MP3-ID3v2.3.0:ID-TIT2] Title: Concert A
+[ID3:ID3v2_3:Author:Main:MP3-ID3v2.3.0:ID-TPE1] Artist: J. Doe
+[ID3:ID3v2_3:Time:Main:MP3-ID3v2.3.0:ID-TYER] Year: 2001</samp></pre>
+<p>
+  If I can find some time in the next few weeks, I'll write a blog
+  post and elaborate on why I decided to go with this particular set
+  of <code>ffmpeg</code> options.  For the time being, it is worth
+  noting that the options <code>-map 0:a</code>,
+  <code>-map_metadata -1</code> and <code>-map_chapters -1</code>
+  prevent any embedded cover art, file-level metadata and chapter
+  information from being copied to the output file.  So these options
+  should be used only if discarding such information is intended.  In
+  my case, it was.
+</p>
+<h2 id="tmux-mouse-on">Mouse Support in Tmux</h2>
+<p>
+  I am a heavy keyboard user.  The keyboard is my preferred means of
+  interacting with a computer.  I use the mouse occasionally while
+  working with graphics and images.  I am not too fond of modern touch
+  interfaces and for that reason, modern mobile phones happen to be my
+  least favourite computing device.  Thanks to a browser extension
+  named Vimium, I even have the luxury of browsing the web almost
+  entirely with the keyboard.
+</p>
+<p>
+  In my keyboard-centric computing world, there are two tools I rely
+  on heavily for my everyday computing: Tmux and Emacs.  Before
+  someone asks: no I don't run Emacs within Tmux.  Tmux runs within a
+  terminal.  Emacs runs in its own graphical window.  Until recently,
+  I never had mouse support enabled in Tmux.  I always used Tmux
+  keybindings for everything from scrolling a pane to copying text.
+  But recently, I decided to enable mouse support to find out how well
+  it works.  Fortunately, it took only two lines to enable it and get
+  a satisfactory user experience:
+</p>
+<pre><code>susam@debian:~$ cat ~/.tmux.conf
+set -g mouse on
+set -g copy-command 'xclip -selection clipboard'</code></pre>
+<p>
+  The <code>copy-command</code> option ensures that when I select text
+  within a Tmux pane, it gets copied to the system clipboard.  Debian
+  13.8 (trixie), the latest version of Debian, ships with Xfce 4.20,
+  which still uses X11 by default.  If you are running Wayland, you
+  can use the <code>wl-copy</code> command instead.  On macOS, use
+  the <code>pbcopy</code> command instead.
+</p>
+<p>
+  I am really pleased with this setup.  It is really quite convenient
+  to be able to scroll the panes with the mouse, select text with the
+  mouse and have Tmux automatically copy the selected text to the
+  system clipboard.  I don't know why I didn't do this years ago!
+</p>
+<h2 id="auld-lang-syne">Auld Lang Syne</h2>
+<p>
+  One of my favourite New Year activities is to watch the London
+  fireworks recorded by the BBC.  For as long as I have been following
+  the BBC recordings of the London fireworks, the show has always
+  ended with a particularly upbeat version of the song <em>Auld Lang
+  Syne</em>.
+</p>
+<p>
+  Now <em>Auld Lang Syne</em> is an 18th-century poem by the Scottish
+  poet Robert Burns.  In fact, the poem itself is based on an older
+  Scottish folk song.  There are numerous versions of this song,
+  performed by a wide variety of artists, from rock bands to choirs.
+  It has been performed on a wide variety of instruments too, from
+  piano to banjo.  It is one of those songs that defies almost any
+  kind of musical categorisation.  But for a long time, I could never
+  quite figure out which artist was behind the particular upbeat
+  version of the song played at the London New Year fireworks for the
+  last four years.
+</p>
+<p>
+  It was only a few weeks ago, after some more specific web searches,
+  that I found that the version I was looking for was the one by Boney
+  M.  Here is a recording of that version on YouTube:
+  <a href="https://www.youtube.com/watch?v=DlZRXFuh5_E">youtube.com/watch?v=DlZRXFuh5_E</a>.
+</p>
+<p>
+  And on that note, Happy New Year!  May the new year bring happiness,
+  peace and good fortune into all our lives!
+</p>
