@@ -141,6 +141,7 @@ rm: checkroot
 cu: checkroot
 	git checkout cu
 	git reset --hard HEAD~5
+	git clean -fd
 	git pull origin cu
 	make live
 
@@ -387,6 +388,7 @@ refs: rmfs fs
 clean:
 	rm -f dist.diff site.diff dist.log run.log
 	rm -rf _new/
+	find . -type f \( -name '*.aux' -o -name '*.log' -o -name '*.out' -o -name '*.pdf' -o -name '*.toc' \) -delete
 
 clear: clean
 	rm -rf _site/ _ref/

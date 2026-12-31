@@ -33,7 +33,7 @@
   this hobby project and earn my degree.
 </p>
 <p>
-  I have written a lot more details about this master's programme
+  I have written a lot more about this master's programme
   here: <a href="msc-maths.html">Six Years of Mathematics</a>.
 </p>
 <h2 id="latex-chapter-heading-patches">LaTeX Chapter Heading Patches</h2>
@@ -51,7 +51,7 @@
   the chapter titles.  While this looks really good in A4 documents,
   it feels like a waste of precious vertical space in A5 documents.
   To make good use of this vertical space, I have recently begun using
-  following snippet to make the chapter headings more compact.
+  the following snippet to make the chapter headings more compact.
 </p>
 <pre>
 <code>\makeatletter
@@ -161,25 +161,26 @@ TAG:date=2001
   I never had mouse support enabled in Tmux.  I always used Tmux
   keybindings for everything from scrolling a pane to copying text.
   But recently, I decided to enable mouse support to find out how well
-  it works.  Fortunately, it took only two lines to enable it and get
-  a satisfactory user experience:
+  it works.  Fortunately, it took only two lines of configuration to
+  enable it and get a satisfactory user experience.
 </p>
-<pre><code>susam@debian:~$ cat ~/.tmux.conf
-set -g mouse on
+<pre><code>set -g mouse on
 set -g copy-command 'xclip -selection clipboard'</code></pre>
 <p>
-  The <code>copy-command</code> option ensures that when I select text
+  These two lines go into <code>~/.tmux.conf</code>.  The
+  <code>copy-command</code> option ensures that when I select text
   within a Tmux pane, it gets copied to the system clipboard.  Debian
   13.8 (trixie), the latest version of Debian, ships with Xfce 4.20,
-  which still uses X11 by default.  If you are running Wayland, you
-  can use the <code>wl-copy</code> command instead.  On macOS, use
-  the <code>pbcopy</code> command instead.
+  which still uses X11 by default.  The <code>xclip</code> command
+  above copies the selected text to X11 clipboard.  If you are running
+  Wayland, you can use the <code>wl-copy</code> command instead.  On
+  macOS, use the <code>pbcopy</code> command instead.
 </p>
 <p>
   I am really pleased with this setup.  It is really quite convenient
   to be able to scroll the panes with the mouse, select text with the
   mouse and have Tmux automatically copy the selected text to the
-  system clipboard.  I don't know why I didn't do this years ago!
+  system clipboard.
 </p>
 <h2 id="auld-lang-syne">Auld Lang Syne</h2>
 <p>

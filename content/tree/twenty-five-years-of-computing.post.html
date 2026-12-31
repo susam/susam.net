@@ -47,11 +47,12 @@
 <p>
   Yes, we had a <code>FONT</code> tag back then and it was common
   practice to write HTML tags in uppercase.  He then opened the page
-  in a web browser and showed how it rendered.  After that, he
-  demonstrated a few more features such as changing the font face and
-  size, centring the text and altering the page's background colour.
+  in a web browser and showed how it rendered.  After that, he showed
+  a few more things, such as how to change the font face and size,
+  centre the text and change the background colour of the page.
   Although the tutorial lasted only about ten minutes, it made the Web
-  feel far less mysterious and much more fascinating.
+  much less mysterious to me.  The Web became much more fascinating to
+  me.
 </p>
 <p>
   That person had an ulterior motive though.  After the tutorial, he
@@ -63,9 +64,9 @@
   I could never register <code>susam.com</code> for myself though.
   That domain was always used by some business selling Turkish
   cuisines.  Eventually, I managed to get the next best thing:
-  a <code>.net</code> domain of my own.  That brief encounter in the
-  university laboratory set me on a lifelong path of creating and
-  maintaining personal websites.
+  a <code>.net</code> domain of my own.  That brief discussion in the
+  university computer laboratory sparked my interest in developing and
+  maintaining personal websites, a hobby I continue to this day.
 </p>
 <h2 id="reset-vector">The Reset Vector</h2>
 <p>
@@ -90,16 +91,16 @@
   class every semester, had been watching over my shoulder.  As soon
   as the machine restarted, he exclaimed, 'How did you do that?'  I
   explained that the reset vector is located at physical address FFFF0
-  and that the CS:IP value FFFF:0000 maps to that address in real
-  mode.  After that, I went back to working on my lift control program
-  and didn't think much more about the incident.
+  and the initial CS:IP value of FFFF:0000 maps to that address in
+  real mode.  After that, I went back to working on my lift control
+  program and didn't think much more about that discussion.
 </p>
 <p>
   About a week later, the same friend came to my dorm room.  He sat
   down with a grave look on his face and asked, 'How did you know to
   do that?  How did it occur to you to jump to the reset vector?'  I
-  must have said something like, 'It just occurred to me.  I
-  remembered that detail from the lecture and wanted to try it out.'
+  must have said something like, 'It just occurred to me.  I happened
+  to remember that detail from the lecture and wanted to try it out.'
   He then said, 'I want to be able to think like that.  I come top of
   the class every semester, but I don't think the way you do.  I would
   never have thought of taking a small detail like that and testing it
@@ -130,42 +131,42 @@
   In my first job after university, I was assigned to a technical
   support team where part of my work involved running an installer to
   deploy a specific component of an e-banking product for customers,
-  usually large banks.  As I learnt to use the installer, I realised
-  how fragile it was.  The installer, written in Python, often failed
-  because of incorrect assumptions about the target environment and
-  almost always required some manual intervention to complete
-  successfully.  During my first week on the project, I spent much of
-  my time stabilising the installer and writing a step-by-step user
-  guide explaining how to use it.  The result was well received by
-  both my seniors and management.  To my surprise, the user guide
-  received more praise than the improvements I made to the installer.
-  While the first few weeks were productive, I soon realised I would
-  not find the work fulfilling for long.  I wrote to management a few
-  times to ask whether I could transfer to a team where I could work
-  on something more substantial.
+  usually large banks.  While learning to use the installer, I quickly
+  realised that it was quite fragile.  The installer, written in
+  Python, often failed because of incorrect assumptions about the
+  target environment and almost always required some manual
+  intervention to complete successfully.  During my first week on the
+  project, I spent a lot of time improving the stability of the
+  installer.  Then I wrote a step-by-step user guide explaining how to
+  use the installer.  The result was well received by both my seniors
+  and management.  To my surprise, the user guide received more praise
+  than the improvements I made to the installer.  While the first few
+  weeks were productive, I soon realised I would not find the work
+  fulfilling for long.  I wrote to management a few times to ask
+  whether I could transfer to a team where I could work on something
+  more substantial.
 </p>
 <p>
-  My emails were initially met with resistance.  After several rounds
-  of discussion, someone who had heard about my situation reached out
-  and suggested a team whose manager might be interested in
-  interviewing me.  The team was based in a different city.  I was
-  young and willing to relocate wherever I could find good work, so I
-  immediately agreed to the interview.
+  My emails were initially met with resistance.  After some
+  discussions with the management, someone who had heard about my
+  situation reached out and suggested a team whose manager might be
+  interested in interviewing me.  The team was based in a different
+  city.  I was young and willing to relocate wherever I could find
+  good work, so I immediately agreed to the interview.
 </p>
 <p>
   This was in 2006, when video conferencing was not yet common.  On
   the day of the interview, the hiring manager called me on my office
-  desk phone.  He began by introducing the team, which was called
-  <em>Archie</em>, short for <em>architecture</em>.  The team
-  developed and maintained the web framework and core architectural
+  desk phone.  He began by introducing the team.  His team was called
+  <em>Archie</em> (short for <em>architecture</em>).  The team
+  developed and maintained the web framework and architectural
   components on which the entire e-banking product was built.  The
-  product had existed long before open source frameworks such as
-  Spring or Django came into existence, so features such as API
-  routing, authentication and authorisation layers, cookie management,
-  etc. were all implemented in-house as Java Servlets and JavaServer
-  Pages (JSP).  Since the software was used in banking environments,
-  it also had to pass security testing and regular audits to minimise
-  the risk of serious flaws.
+  product was originally developed long before open source frameworks
+  such as Spring or Django existed, so features such as API routing,
+  authentication, authorisation, cookie management, etc. were all
+  implemented in-house as Java Servlets and JavaServer Pages (JSP).
+  This software was used in banking environments, so it also had to
+  pass security testing and audits.
 </p>
 <p>
   The interview began well.  He asked several questions related to
@@ -184,30 +185,27 @@
 <p>
   Over the next few weeks, I studied RFCs and documentation related to
   public key infrastructure, public key cryptography standards and
-  related topics.  At first, the material felt intimidating, but after
-  spending time each evening reading whatever relevant literature I
-  could find, things gradually began to make sense.  Concepts that
-  initially seemed complex and overwhelming eventually felt intuitive
-  and elegant.  I relocated to the new city a few weeks later and
-  delivered the digital signatures feature about a month after joining
-  the team.  We used the open source Bouncy Castle library to
-  implement the feature.  After that project, I worked on other parts
-  of the product too.  The most rewarding part was knowing that the
-  code I was writing became part of a mature product used by hundreds
-  of banks and millions of users.  It was especially satisfying to see
-  the work pass security testing and audits and be considered ready
-  for release.
+  related topics.  The documents felt quite confusing and intimidating
+  at first.  After spending some time each evening reading these
+  documents, the concepts involved gradually began to make sense to
+  me.  Eventually everything I learnt feel intuitive and elegant.  I
+  relocated to the new city a few weeks later and delivered the
+  digital signatures feature about a month after joining the team.  We
+  used the open source Bouncy Castle library to implement the feature.
+  After that project, I worked on other parts of the product too.  The
+  most rewarding part was knowing that the code I was writing became
+  part of a mature product used by hundreds of banks and millions of
+  users.  It was especially satisfying to see my work pass security
+  testing and audits before the release.
 </p>
 <p>
-  That was my first real engineering job.  My manager also turned out
-  to be an excellent mentor.  Working with him helped me develop new
-  skills and his encouragement gave me confidence that stayed with me
-  for years.  Nearly two decades have passed since then, yet the
-  product is still in service and continues to be actively developed.
-  In fact, in my current phase of life I sometimes encounter it as a
-  customer.  Occasionally, I open the browser's developer tools to
-  view the page source where I can still see traces of the HTML
-  generated by code I wrote almost twenty years ago.
+  That was my first <em>real</em> engineering job.  Nearly two decades
+  have passed since then, yet the product is still in service and
+  continues to be actively developed.  In fact, in my current phase of
+  life I sometimes encounter it as a customer.  Occasionally, I open
+  the browser's developer tools to view the page source where I can
+  still see traces of the HTML generated by code I wrote almost twenty
+  years ago.
 </p>
 <h2 id="sphagetti-code">Sphagetti Code</h2>
 <p>
@@ -215,12 +213,12 @@
   developing widgets for an OpenTV set-top box.  The work involved
   writing code in a heavily trimmed-down version of C.  One afternoon,
   while making good progress on a few widgets, I noticed that they
-  would occasionally crash at random.  I tried tracking down the bugs,
-  but I was finding it surprisingly difficult to understand my own
-  code.  I had managed to produce some truly spaghetti code full of
-  dubious pointer operations that were almost certainly responsible
-  for the crashes, yet I could not pinpoint where exactly things were
-  going wrong.
+  would occasionally crash.  I tried investigating the cause of the
+  crash but to my surprise, I was finding it difficult to understand
+  my own code!  I had managed to write some truly spaghetti code full
+  of dubious pointer operations.  I was almost sure that one of these
+  pointer operations were responsible for the crash, yet I could not
+  pinpoint where exactly things were going wrong.
 </p>
 <p>
   Ours was a small team of four people, each working on an independent
@@ -241,20 +239,20 @@
   went back to debugging on my own.
 </p>
 <p>
-  Barely five minutes later, he came back to my desk and asked me to
+  Barely ten minutes later, he came back to my desk and asked me to
   open a specific file.  He then showed me exactly where the pointer
-  bug was.  It had taken him only a few minutes not only to read my
-  tangled code but also to understand it well enough to identify the
-  fault and point it out.  As soon as I fixed that line, the crashes
-  disappeared.  I was genuinely in awe of his skill.
+  bug was.  It had taken him only ten minutes to read my tangled code
+  and understand it well enough to identify the root cause of the
+  issue.  As soon as I fixed that line, the crash disappeared.  I was
+  genuinely in awe of his skill.
 </p>
 <p>
   I have always loved computing and programming, so I had assumed I
   was already fairly good at it.  That incident, however, made me
   realise how much further I still had to go before I could consider
   myself a good software developer.  I did improve significantly in
-  the years that followed and today I am far better at managing
-  software complexity than I was back then.
+  the subsequent years.  Today I am far better at managing software
+  complexity than I was back then.
 </p>
 <h2 id="animated-television-widgets">Animated Television Widgets</h2>
 <p>
@@ -262,9 +260,9 @@
   box platform that supported Java Micro Edition (Java ME) for widget
   development.  One day, the same architect from the previous story
   asked whether I could add animations to the widgets.  I told him
-  that I believed it should be possible, though I'd need to test it to
-  be sure.  Before continuing with the story, I need to explain how
-  the different stakeholders in the project were organised.
+  that I believed it should be possible but I'd have to test it to be
+  sure.  Before continuing with the story, I need to explain how the
+  different stakeholders in the project were organised.
 </p>
 <p>
   Our small team effectively played the role of the software vendor.
@@ -274,32 +272,32 @@
   The set-top box was manufactured by another company.  So the project
   was a partnership between three parties: our company as the software
   vendor, the telecom carrier and the set-top box manufacturer.  The
-  telecom carrier wanted to know whether widgets could be animated on
-  screen with smooth slide-in and slide-out effects.  That was why the
-  architect approached me to ask whether it could be done.
+  telecom carrier wanted to know whether widgets could be animated
+  smoothly on the screen.
 </p>
 <p>
-  I began working on animating the widgets.  Meanwhile, the architect
-  and a few senior colleagues attended a business meeting with all the
-  partners present.  During the meeting, he explained that we were
-  evaluating whether widget animations could be supported.  The
-  set-top box manufacturer immediately dismissed the idea, saying,
+  I began working on animating the widgets.  In the meantime, the
+  architect and a few senior colleagues attended a business meeting
+  where all partners were present.  During the meeting, he explained
+  that we were testing whether widget animations could be done.  The
+  set-top box manufacturer immediately dismissed the idea.  He said,
   'That's impossible.  Our set-top box does not support animation.'
   When the architect returned and shared this with us, I replied, 'I
   do not understand.  If I can draw a widget, I can animate it too.
-  All it takes is clearing the widget and redrawing it at slightly
-  different positions repeatedly.  In fact, I already have a working
-  version.'  I then showed a demo of the animated widgets running on
-  the emulator.
+  All we need to do is keep clearing the widget and redrawing it at
+  slightly different positions repeatedly.'  In fact, I already had a
+  working demo by then.  I showed how the animation of the widgets
+  looked on an emulator.
 </p>
 <p>
-  The following week, the architect attended another partners' meeting
-  where he shared updates about our animated widgets.  I was not
-  personally present, so what follows is second-hand information
-  passed on by those who were there.  I learnt that the set-top box
-  company reacted angrily.  For some reason, they were unhappy that we
-  had managed to achieve results using their set-top box and APIs that
-  they had officially described as impossible.  They demanded that we
+  In the next few weeks, the architect attended a few more partner
+  meetings where he shared updates about our animated widgets.  I was
+  not personally present, so what I am about to share now is
+  second-hand information I gathered from those who were present in
+  those meetings.  I learnt that the set-top box company reacted
+  angrily.  For some reason, they were very unhappy that we had
+  managed to achieve results using their set-top box and APIs that
+  they had themselves described as impossible.  They demanded that we
   stop work on animation immediately, arguing that our work could not
   be allowed to contradict their official position.  At that point,
   the telecom carrier's representative intervened and bluntly told the
@@ -326,13 +324,14 @@
   emulator appeared noticeably choppy on a real television.  Over the
   next few weeks, I experimented with frame rates, buffering
   strategies and optimising the computation done in the the rendering
-  loop.  Each week, the architect travelled for testing and returned
-  with the same report: the animation had improved somewhat, but it
-  still remained choppy.  The modest embedded hardware simply could
-  not keep up with the required computation and rendering.  In the
-  end, the telecom carrier decided that no animation was better than
-  poor animation and dropped the idea altogether.  So in the end, the
-  set-top box developers turned out to be correct after all.
+  loop.  The architect frequently travelled to test the widgets on the
+  actual hardware.  Each time, he came back with much the same news:
+  the animation was a little smoother but still a little choppy.  The
+  modest embedded hardware simply could not keep up with the required
+  computation and rendering work.  In the end, the telecom carrier
+  decided that no animation was better than poor animation and dropped
+  the idea altogether.  So in the end, the set-top box developers
+  turned out to be correct after all.
 </p>
 <h2 id="good-blessings">Good Blessings</h2>
 <p>
@@ -362,12 +361,12 @@
 <p>
   Years later, I reflected on how that brief meeting with Dr Kaliski
   had altered the trajectory of my career.  I realised I was not sure
-  whether I had properly expressed my gratitude to him for the role he
-  had played in shaping my path.  So I wrote to thank him and explain
-  how much that single conversation had influenced my life.  A few
-  days later, Dr Kaliski replied, saying he was glad to know that the
-  steps I took afterwards had worked out well.  Before ending his
-  message, he wrote this heart-warming note:
+  whether I had properly thanked him for his kindness and generosity.
+  So I wrote to thank him and explain how much that single
+  conversation had influenced my life.  A few days later, Dr Kaliski
+  replied, saying he was glad to know that the steps I took afterwards
+  had worked out well.  Before ending his message, he wrote this
+  heart-warming note:
 </p>
 <blockquote>
   &lsquo;One of my goals is to be able to provide encouragement to
@@ -421,8 +420,8 @@
   and I usually managed to deliver results.  I also enjoyed solving
   puzzles.  I had a knack for them and happily spent hours, sometimes
   days, working through obscure mathematical or technical puzzles and
-  sharing detailed write-ups with friends of the nerd variety.  Seen
-  in that light, my performance at the CTF probably should not have
+  sharing detailed write-ups with friends of the nerd variety.
+  Considering that, my performance at the CTF probably should not have
   surprised me.  Still, I was very pleased.  It was reassuring to know
   that I could still rely on my systems programming experience to
   solve obscure challenges.
@@ -433,10 +432,10 @@
   my desk to appreciate my progress in the CTF.  Two much younger
   colleagues, both engineers I admired for their skill and
   professionalism, were discussing the results nearby.  They were
-  speaking softly, but I could still overhear parts of their
-  conversation.  Curious, I leaned slightly and listened a bit more
-  carefully.  I wanted to know what these two people, whom I admired a
-  lot, thought about my performance.
+  speaking softly but I could still hear some parts of their
+  conversation.  So I listened as closely as I could.  I wanted to
+  know what these two people, whom I admired a lot, thought about my
+  performance.
 </p>
 <p>
   One of them remarked on how well I was doing in the contest.  The
@@ -449,8 +448,9 @@
   particularly care for labels such as 'smart' anyway, but it did make
   me realise how things had changed.  I was now simply the person with
   many years of experience.  Solving technical puzzles that involved
-  disassembling binaries, tracing execution paths and reconstructing
-  program logic was expected rather than remarkable.
+  disassembling binaries and reverse engineering compiled code was
+  simply expected of someone with my experience.  It was no longer
+  remarkable.
 </p>
 <p>
   I continue to sharpen my technical skills to this day.  While my
