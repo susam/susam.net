@@ -1,0 +1,884 @@
+<!-- date: 2019-09-26 -->
+<!-- title: Debian 10 VM Setup -->
+<!-- tag: Debian, Linux, VirtualBox, Technology, How-To -->
+<!-- uuid: 672b37ea-092e-4a8a-8250-6171bbfd1b7d -->
+<!-- zone: alt -->
+<p>
+  This document records how I create a Debian 10 (buster) virtual
+  machine using VirtualBox on a Windows, Debian or macOS host.
+</p>
+{{ toc }}
+<h2 id="install-virtualbox">Install VirtualBox</h2>
+<p>
+  On Windows, perform the following steps.
+</p>
+<ol>
+  <li>
+    Download VirtualBox for amd64 Windows hosts from
+    <a href="https://www.virtualbox.org/wiki/Downloads">www.virtualbox.org/wiki/Downloads</a>.
+  </li>
+  <li>
+    Run the installer.
+  </li>
+  <li>
+    Click <b>Next</b>.
+  </li>
+  <li>
+    Set <b>Location</b> to <code>X:\opt\VirtualBox</code>.
+    Click <b>Next</b>.
+  </li>
+  <li>
+    Deselect all options to create shortcuts or register file
+    associations.  Click <b>Next</b>.  Click <b>Yes</b>.  Click
+    <b>Install</b>.
+  </li>
+</ol>
+<p>
+  On Debian, enter the following commands:
+</p>
+<pre><code>sudo apt-get update
+sudo apt-get install virtualbox</code></pre>
+<p>
+  On a Mac, enter the following command:
+</p>
+<pre><code>brew cask install virtualbox</code></pre>
+<h2 id="configure-virtualbox">Configure VirtualBox</h2>
+<ol>
+  <li>
+    Run Oracle VM VirtualBox Manager.
+  </li>
+  <li>
+    Go to <b>File</b> &gt; <b>Preferences</b> &gt; <b>General</b>.
+  </li>
+  <li>
+    Set <b>Default Machine Folder</b> to <code>\vbox</code> or
+    <code>~/vbox</code>.  Click <b>OK</b>.
+  </li>
+</ol>
+<h2 id="create-debian-vm">Create Debian VM</h2>
+<ol>
+  <li>
+    <p>
+      Download the Debian amd64-xfce-CD-1 image from
+      <a href="https://www.debian.org/CD/http-ftp/#stable">www.debian.org/CD/http-ftp/#stable</a>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Run Oracle VM VirtualBox.  Click <b>New</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Set <b>Name and operating system</b> to <b>Debian</b>.
+    </p>
+    <ul>
+      <li>
+        <b>Name</b>: <code>Debian</code>
+      </li>
+      <li>
+        <b>Type</b>: <b>Linux</b>
+      </li>
+      <li>
+        <b>Version</b>: <b>Debian (64-bit)</b>
+      </li>
+    </ul>
+    <p>
+      Click <b>Next</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Set <b>Memory size</b> to <code>512</code> MB.  Click
+      <b>Next</b>.  Click <b>Create</b>.  Click <b>Next</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Select <b>Fixed size</b>.  Click <b>Next</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Set the size of the virtual hard disk if required.  Click
+      <b>Create</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      After the machine is created, go to <b>Machine</b> &gt;
+      <b>Settings</b> &gt; <b>Storage</b> &gt; <b>Controller: IDE</b>
+      &gt; <b>Empty</b> &gt; <b>Optical Drive</b> &gt; <b>Disc</b>
+      icon &gt; <b>Choose Virtual Optical Disk File</b> and select the
+      ISO file.  Click <b>OK</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Click <b>Start</b>.
+    </p>
+  </li>
+</ol>
+<h2 id="installation-notes">Installation Notes</h2>
+<p>
+  The following notes describe only those dialog boxes or entries that
+  require non-default inputs.
+</p>
+<ol>
+  <li>
+    <b>Select your location</b>: <b>Country, territory or area</b>:
+    <b>India</b>
+  </li>
+  <li>
+    <b>Partition disks</b>: <b>Write changes to disk?</b>: <b>Yes</b>
+  </li>
+  <li>
+    <b>Configure the package manager</b>: <b>Use a network
+    mirror?</b>: <b>No</b>
+  </li>
+  <li>
+    <b>Install the GRUB boot loader on a hard disk</b>: <b>Device for
+    boot loader installation</b>: <code>/dev/sda</code>
+  </li>
+</ol>
+<h2 id="configure-desktop">Configure Desktop</h2>
+<p>
+  After the installation completes and Debian reboots, log in to the
+  desktop and configure it.
+</p>
+<ol>
+  <li>
+    <p>
+      A welcome dialog box appears after you log in.  Click <b>Use
+      default config</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Go to <b>Applications Menu</b> &gt; <b>Settings</b> &gt;
+      <b>Panel</b>.  Select <b>Panel 2</b> from the drop-down menu.
+      Click the minus button.  Click <b>Remove</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      In the <b>Panel</b> dialog box, select <b>Panel 1</b> again in
+      the drop-down menu.  Then go to the <b>Items</b> tab.
+    </p>
+    <ul>
+      <li>
+        Select <b>Clock</b> and click the remove button.
+      </li>
+      <li>
+        Click the add button.
+      </li>
+      <li>
+        Select <b>Battery Monitor</b> and click <b>Add</b>.
+      </li>
+      <li>
+        Select <b>DateTime</b> and click <b>Add</b>.
+      </li>
+      <li>
+        Click <b>Close</b>.
+      </li>
+      <li>
+        Select <b>Battery Monitor</b> and place it right under the
+        <b>Workspace Switcher</b> by moving it using the arrow
+        buttons.
+      </li>
+      <li>
+        Repeat the above step for <b>DateTime</b>.
+      </li>
+      <li>
+        Select <b>Workspace Switcher</b> and click the edit button.
+        Set <b>Number of rows</b> to <code>2</code>.  Click
+        <b>Close</b>.
+      </li>
+      <li>
+        Select <b>DateTime</b> and click the edit button.  Under
+        <b>Date</b>, set <b>Format</b> to <b>Custom</b> and enter
+        <code>%b %d</code> in the format field.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Go to <b>Applications Menu</b> &gt; <b>Terminal</b>.  Click
+      <b>Terminal</b>, drag it to the top panel and drop it right
+      between the <b>Applications Menu</b> button and the separator (a
+      bunch of five short horizontal grey lines) to create a launcher
+      for Terminal.
+    </p>
+  </li>
+  <li>
+    <p>
+      Go to <b>Applications Menu</b> &gt; <b>Internet</b> &gt;
+      <b>Firefox ESR</b>.  Drag it to the top panel and drop it
+      next to the <b>Terminal</b> launcher.
+    </p>
+  </li>
+</ol>
+<h2 id="map-caps-lock-to-escape">Map Caps Lock to Escape</h2>
+<p>
+  Note: This section is not applicable if Debian is running in a
+  virtual machine and <kbd>Caps Lock</kbd> is already mapped to
+  <kbd>Escape</kbd> on the host system.
+</p>
+<p>
+  Make the <kbd>Caps Lock</kbd> key behave like the <kbd>Escape</kbd>
+  key.  This makes using the Vi editor more convenient because one
+  does not have to reach the corner of the keyboard to return to
+  normal mode.
+</p>
+<ol>
+  <li>
+    <p>
+      Go to <b>Applications Menu</b> &gt; <b>Settings</b> &gt;
+      <b>Session and Startup</b> &gt; <b>Application Autostart</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Click <b>Add</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Fill in the following fields.
+    </p>
+    <ul>
+      <li>
+        <b>Name</b>: <code>Uncap</code>
+      </li>
+      <li>
+        <b>Description</b>: <code>Map Caps Lock to Escape</code>
+      </li>
+      <li>
+        <b>Command</b>: <code>setxkbmap -option caps:escape</code>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Click <b>OK</b>.  Click <b>Close</b>.
+    </p>
+  </li>
+</ol>
+<p>
+  Log out and log in to the desktop again to confirm that the
+  <kbd>Caps Lock</kbd> key behaves like the <kbd>Escape</kbd> key.
+</p>
+</p>
+<h2 id="configure-apt">Configure APT</h2>
+<p>
+  Edit <code>/etc/apt/sources.list</code>, remove all lines from it
+  and add the following lines:
+</p>
+<pre><code>deb http://deb.debian.org/debian buster main contrib non-free
+deb http://deb.debian.org/debian buster-updates main contrib non-free
+deb http://security.debian.org/ buster/updates main contrib non-free</code></pre>
+<p>
+  See
+  <a href="https://wiki.debian.org/DebianGeoMirror">wiki.debian.org/DebianGeoMirror</a>
+  and <a href="https://deb.debian.org/">deb.debian.org/</a> for details.
+</p>
+<h2 id="configure-sudo">Configure sudo</h2>
+<ol>
+  <li>
+    <p>
+      Open <b>Terminal</b> and log in as <code>root</code> with
+      the <code>su</code> command.
+    </p>
+  </li>
+  <li>
+    <p>
+      Install <code>sudo</code>.
+    </p>
+    <pre><code>apt-get update
+apt-get install sudo</code></pre>
+    <p>
+      Note: This step does not seem to be required from Debian 10
+      (buster) onwards.  The <code>sudo</code> command has been
+      installed by default since this version.
+    </p>
+  </li>
+  <li>
+    <p>
+      Add the desktop user to the <code>sudo</code> group.
+    </p>
+    <pre><code>adduser susam sudo</code></pre>
+  </li>
+  <li>
+    <p>
+      Log out, log in again and enter the following command to confirm
+      that the desktop user belongs to the <code>sudo</code> group:
+    </p>
+    <pre><code>groups</code></pre>
+  </li>
+</ol>
+<h2 id="set-up-guest-additions">Set Up Guest Additions</h2>
+<h3 id="install-guest-additions">Install Guest Additions</h3>
+<ol>
+  <li>
+    <p>
+      Open <b>Terminal</b> and log in as <code>root</code> with
+      the <code>su</code> command.
+    </p>
+  </li>
+  <li>
+    <p>
+      Install packages required to build VirtualBox Guest Additions
+      kernel modules.
+    </p>
+    <pre><code>sudo apt-get update
+sudo apt-get install make gcc linux-headers-$(uname -r)</code></pre>
+  </li>
+  <li>
+    <p>
+      In the virtual machine window, go to <b>Devices</b> &gt;
+      <b>Insert Guest Additions CD Image</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      On the Debian desktop, double-click the <b>VBOXADDITIONS</b> CD
+      icon to mount the CD image.
+    </p>
+  </li>
+  <li>
+    <p>
+      Run the following command:
+    </p>
+    <pre><code>sudo sh /media/cdrom/autorun.sh</code></pre>
+  </li>
+  <li>
+    <p>
+      After the installation is complete, right-click the
+      <b>VBOXADDITIONS</b> CD on the Debian desktop and select
+      <b>Eject Volume</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      The installation creates a group named <code>vboxsf</code> that
+      becomes the group owner of any shared folder.  Open
+      <b>Terminal</b> and log in as <code>root</code> with
+      the <code>su</code> command to add the desktop user to this group.
+    </p>
+    <pre><code>sudo adduser susam vboxsf</code></pre>
+  </li>
+</ol>
+<h3 id="enable-bidirectional-clipboard-and-drag-n-drop">Enable Bidirectional Clipboard and Drag-n-Drop</h3>
+<ol>
+  <li>
+    Go to <b>Machine</b> &gt; <b>Settings</b> &gt; <b>General</b> &gt;
+    <b>Advanced</b>.
+  </li>
+  <li>
+    Set <b>Shared Clipboard</b> to <b>Bidirectional</b>.
+  </li>
+  <li>
+    Set <b>Drag'n'Drop</b> to <b>Bidirectional</b>.
+  </li>
+</ol>
+<h3 id="enable-shared-folders">Enable Shared Folders</h3>
+<ol>
+  <li>
+    Go to <b>Machine</b> &gt; <b>Settings</b> &gt; <b>Shared
+    Folders</b>.
+  </li>
+  <li>
+    Click the plus icon.
+  </li>
+  <li>
+    Set <b>Folder Path</b> to the path of the <code>pkg</code>
+    directory.
+  </li>
+  <li>
+    Select <b>Auto-mount</b>.  Select <b>Make Permanent</b>.  Click
+    <b>OK</b>.
+  </li>
+</ol>
+<h3 id="reboot">Reboot</h3>
+<p>
+  Reboot the Debian VM to ensure that all Guest Additions features set
+  up in the previous sections are enabled.
+</p>
+<h2 id="minimalize-vm-window">Simplify VM Window</h2>
+<ol>
+  <li>
+    Go to <b>View</b> &gt; <b>Status Bar</b>.  Deselect <b>Show Status
+    Bar</b>.
+  </li>
+  <li>
+    Go to <b>View</b> &gt; <b>Menu Bar</b>.  Deselect <b>Show Menu
+    Bar</b>.
+  </li>
+  <li>
+    Press <kbd>Right Ctrl + Home</kbd> to access the VM menu when
+    required.
+  </li>
+</ol>
+<h2 id="configure-terminal">Configure Terminal</h2>
+<ol>
+  <li>
+    <p>
+      Click on the <b>Terminal</b> launcher in the top panel.
+    </p>
+  </li>
+  <li>
+    <p>
+      Go to <b>Edit</b> &gt; <b>Preferences</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Go to the <b>General</b> tab.
+    </p>
+    <ul>
+      <li>
+        Set <b>Scrollbar is</b> to <b>disabled</b>.
+      </li>
+      <li>
+        Set <b>Scrollback</b> to <code>10000</code>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Go to the <b>Appearance</b> tab.
+    </p>
+    <ul>
+      <li>
+        Set <b>Font</b> to <b>Monospace 10</b>.
+      </li>
+      <li>
+        Set <b>Background</b> to <b>Transparent background</b>.
+      </li>
+      <li>
+        Set <b>Transparency</b> to <code>0.70</code>.
+      </li>
+      <li>
+        Deselect <b>Display menubar in new windows</b>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Close and launch <b>Terminal</b> again to ensure that the menu
+      bar is not displayed anymore.
+    </p>
+  </li>
+</ol>
+<h2 id="install-packages">Install Packages</h2>
+<ol>
+  <li>
+    <p>
+      Install essential packages.
+    </p>
+    <pre><code>sudo apt-get update
+sudo apt-get -y install tmux vim-gtk git</code></pre>
+  </li>
+  <li>
+    <p>
+      Install development packages.
+    </p>
+    <pre><code>sudo apt-get -y install make gcc gcc-doc doxygen
+sudo apt-get -y install g++
+sudo apt-get -y install python3-pip python3-venv</code></pre>
+  </li>
+  <li>
+    <p>
+      Install useful packages.
+    </p>
+    <pre><code>sudo apt-get -y install tree unrar unzip
+sudo apt-get -y install texlive texlive-latex-extra
+sudo apt-get -y install rtorrent gimp libav-tools
+sudo apt-get -y install fonts-symbola</code></pre>
+  </li>
+</ol>
+<p>
+  Note: Installation of <code>fonts-symbola</code> is necessary to
+  display emoji characters in the terminal correctly.  For example,
+  without this package, the command
+</p>
+<pre><code>printf '\xf0\x9f\x8d\xba\n'</code></pre>
+<p>
+  outputs a square box with <code>01F37A</code> written in it, the
+  Unicode code point of BEER MUG (<code>:beer:</code>).  With this
+  package, the character is rendered in the terminal as a beer mug,
+  although the quality and details of the font leave a lot to be
+  desired.
+</p>
+<h2 id="enable-hinting">Enable Hinting</h2>
+<p>
+  The following steps enable font hinting in XFCE 4.10 on Debian 8.0.
+</p>
+<ol>
+  <li>
+    Go to <b>Settings</b> &gt; <b>Appearance</b> &gt; <b>Fonts</b>.
+  </li>
+  <li>
+    Set <b>Hinting</b> to <b>Slight</b>.
+  </li>
+  <li>
+    Set <b>Sub-pixel order</b> to <b>RGB</b>.
+  </li>
+</ol>
+<p>
+  I found that <b>Hinting</b> = <b>Medium</b> and <b>Hinting</b> =
+  <b>Full</b> behaved identically.
+</p>
+<h2 id="configure-file-manager">Configure File Manager</h2>
+<ol>
+  <li>
+    <p>
+      Run Thunar from <b>Applications Menu</b> &gt; <b>File
+      Manager</b>.  From the menu, go to <b>Edit</b> &gt; <b>Configure
+      custom actions</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Click the plus icon to add a new custom action.
+    </p>
+  </li>
+  <li>
+    <p>
+      Enter the following details.
+    </p>
+    <ul>
+      <li>
+        <b>Name</b>: <code>Edit with GVim</code>
+      </li>
+      <li>
+        <b>Command</b>: <code>gvim --remote-silent %F</code>
+      </li>
+      <li>
+        <b>Icon</b>: <code>vim</code>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Go to the <b>Appearance Conditions</b> tab and select
+      <b>Directories</b>, <b>Text Files</b> and <b>Other Files</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Click <b>OK</b>.  Click <b>Close</b>.
+    </p>
+  </li>
+</ol>
+<h2 id="set-up-home-directory">Set Up Home Directory</h2>
+<ol>
+  <li>
+    <p>
+      On the Debian VM, enter the following commands:
+    </p>
+    <pre><code>mkdir -p ~/src
+cd ~/src
+
+git clone https://github.com/susam/dotfiles.git
+cd dotfiles
+./setup</code></pre>
+  </li>
+  <li>
+    <p>
+      Set up useful scripts.
+    </p>
+    <pre><code>mkdir -p ~/src ~/bin
+cd ~/src
+
+git clone https://github.com/susam/vimer.git
+ln -sf ~/src/vimer/vimer ~/bin/vi
+ln -sf ~/src/vimer/vimer ~/bin/vi.sh
+
+git clone https://github.com/susam/timebox.git
+ln -sf ~/src/timebox/timebox ~/bin/timebox</code></pre>
+  </li>
+  <li>
+    <p>
+      Set up my directory.
+    </p>
+    <pre><code>cd
+git clone https://susam@bitbucket.org/susam/my.git</code></pre>
+  </li>
+  <li>
+    <p>
+      Edit <code>~/.bashrc</code> and add the following code to it:
+    </p>
+    <pre><code>export PATH=~/bin:~/opt/bin:~/my/bin:~/my/ws/bin:$PATH
+export TERM=xterm-256color
+echo Shell environment is set. &gt;&amp;2</code></pre>
+  </li>
+  <li>
+    <p>
+      Log out and log in to the desktop again to ensure that
+      <code>~/bin</code> and <code>~/my/bin</code> are added to the
+      <code>PATH</code> environment variable.
+    </p>
+  </li>
+</ol>
+<h2 id="configure-screensaver-and-power-settings">Configure Screensaver and Power Settings</h2>
+<p>
+  Disable the screensaver.
+</p>
+<ol>
+  <li>
+    Go to <b>Applications Menu</b> &gt; <b>Settings</b> &gt;
+    <b>Screensaver</b>.
+  </li>
+  <li>
+    Set <b>Mode</b> to <b>Disable Screen Saver</b>.
+  </li>
+</ol>
+<p>
+  Configure power settings.
+</p>
+<ol>
+  <li>
+    Go to <b>Applications Menu</b> &gt; <b>Settings</b> &gt; <b>Power
+    Manager</b> &gt; <b>System</b>.
+  </li>
+  <li>
+    Set <b>System sleep mode</b> to <b>Suspend</b> for <b>On
+    battery</b> and <b>Plugged in</b>.
+  </li>
+  <li>
+    Set <b>Put system to sleep when inactive for</b> - <b>15
+    minutes</b> - <b>On battery</b>.
+  </li>
+  <li>
+    Set <b>Put system to sleep when inactive for</b> - <b>30
+    minutes</b> - <b>Plugged in</b>.
+  </li>
+  <li>
+    Click <b>Close</b>.
+  </li>
+</ol>
+<h2 id="set-up-internal-network-adapter">Set Up Internal Network Adapter</h2>
+<p>
+  This section is applicable only if networking between VMs within
+  VirtualBox is required.  If the VM is going to function in isolation
+  without the need to communicate with other VMs on the same
+  VirtualBox installation, then this section is not applicable.
+</p>
+<ol>
+  <li>
+    <p>
+      In the Debian VM, go to <b>Applications Menu</b> &gt; <b>Log
+      Out</b> &gt; <b>Shut Down</b> to shut down the VM.
+    </p>
+  </li>
+  <li>
+    <p>
+      In Oracle VM VirtualBox Manager, go to <b>Machine</b> &gt;
+      <b>Settings</b> &gt; <b>Network</b> &gt; <b>Adapter 2</b>.
+    </p>
+    <ul>
+      <li>
+        Select <b>Enable Network Adapter</b>.
+      </li>
+      <li>
+        Set <b>Attached to</b> to <b>Internal Network</b>.
+      </li>
+      <li>
+        Click <b>OK</b>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Start the Debian VM.
+    </p>
+  </li>
+  <li>
+    <p>
+      In the Debian VM, edit <code>/etc/network/interfaces</code> and
+      add the following lines to it:
+    </p>
+    <pre><code>auto eth1
+iface eth1 inet static
+    address 10.0.0.1
+    netmask 255.255.255.0</code></pre>
+    <p>
+      Change the <code>address</code> value to the desired IPv4
+      address before saving the file.
+    </p>
+  </li>
+  <li>
+    <p>
+      Enter the following command to reconfigure the network
+      interfaces:
+    </p>
+    <pre><code>service networking restart</code></pre>
+  </li>
+  <li>
+    <p>
+      Enter the following command to confirm that the network
+      interface has been configured successfully:
+    </p>
+    <pre><code>ifconfig eth1</code></pre>
+    <p>
+      If the interface has been configured successfully, the second
+      line of the output will contain "<code>inet addr:</code>"
+      followed by the configured IPv4 address.
+    </p>
+    <p>
+      To double-check that the interface is functioning correctly,
+      ping another VM that also has an internal network adapter set up
+      from this VM and vice versa.
+    </p>
+  </li>
+</ol>
+<h2 id="configure-keyboard-for-virtualbox-on-mac">Configure Keyboard for VirtualBox on Mac</h2>
+<p>
+  If the VM is running on a Mac, it can be annoying to switch between
+  the <kbd>command</kbd>, <kbd>control</kbd> and <kbd>option</kbd>
+  keys when doing similar things on the Mac host and in the VM.
+</p>
+<p>
+  Perform the following steps to make the VM key bindings for various
+  activities the same as those on the Mac host.
+</p>
+<h3 id="configure-host-key">Configure Host Key</h3>
+<p>
+  Set the <kbd>right command</kbd> key as the host key.
+</p>
+<ol>
+  <li>
+    On the Mac, select <b>VirtualBox</b> &gt;
+    <b>Preferences</b>.
+  </li>
+  <li>
+    Go to <b>General</b> &gt; <b>Input</b> &gt; <b>Virtual
+    Machine</b>.
+  </li>
+  <li>
+    Select <b>Host Key Combination</b> and set it to
+    <kbd>Right ⌘</kbd> by pressing the <kbd>right command</kbd> key.
+  </li>
+</ol>
+<p>
+  This ensures that pressing <kbd>left command + c</kbd> inside the
+  virtual machine does not switch the virtual machine view to scaled
+  mode.
+</p>
+<p>
+  With this configuration, here are a few ways to conveniently return
+  to the Mac desktop from the VM running in full-screen mode.
+</p>
+<ul>
+  <li>
+    Press <kbd>right command</kbd> followed by
+    <kbd>left command + tab</kbd> to select an application running on
+    the Mac host.
+  </li>
+  <li>
+    Press <kbd>right command + f</kbd> to exit full-screen mode.
+  </li>
+  <li>
+    Swipe up with three fingers on the trackpad to return to
+    <b>Mission Control</b> and select an application running on the
+    Mac host.
+  </li>
+</ul>
+<h3 id="map-command-to-control">Map Command to Control</h3>
+<p>
+  Set the <kbd>command</kbd> key to behave like the <kbd>control</kbd>
+  key inside the VM.  This ensures that <kbd>command + c</kbd> and
+  <kbd>command + v</kbd> can be used to copy and paste respectively
+  on both the Mac host and the VM.
+</p>
+<ol>
+  <li>
+    <p>
+      Inside the VM, go to <b>Applications Menu</b>
+      &gt; <b>Settings</b> &gt; <b>Session and Startup</b>
+      &gt; <b>Application Autostart</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Click <b>Add</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Fill in the following fields.
+    </p>
+    <ul>
+      <li>
+        <b>Name</b>: <code>Command to Control</code>
+      </li>
+      <li>
+        <b>Description</b>: <code>Map Command to Control</code>
+      </li>
+      <li>
+        <b>Command</b>: <code>setxkbmap -option altwin:ctrl_win</code>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Click <b>OK</b>.  Click <b>Close</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Log out and log in to the desktop again and test that the
+      mapping is successful.  To test, launch Firefox and press
+      <kbd>control + t</kbd> followed by <kbd>command + t</kbd>.  Two
+      new tabs should be created.
+    </p>
+  </li>
+</ol>
+<h3 id="configure-command--tab-to-cycle-windows">Configure Command + Tab to Cycle Windows</h3>
+<p>
+  Configure the Debian VM so that <kbd>Command + Tab</kbd> can be used
+  to cycle through windows just as on the Mac host.
+</p>
+<ol>
+  <li>
+    <p>
+      Inside the VM, go to <b>Applications Menu</b> &gt;
+      <b>Settings</b> &gt; <b>Window Manager</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Go to the <b>Keyboard</b> tab.
+    </p>
+  </li>
+  <li>
+    <p>
+      Set the following keyboard shortcuts.  To set each shortcut,
+      double-click on it and press the following keyboard shortcut.
+    </p>
+    <ul>
+      <li>
+        <b>Cycle windows</b>: <kbd>Command + Tab</kbd>
+      </li>
+      <li>
+        <b>Cycle windows (reverse)</b>:
+        <kbd>Command + Shift + Tab</kbd>
+      </li>
+    </ul>
+    <p>
+      Note that the second entry would appear as
+      <kbd>Shift + Control + ISO Left Tab</kbd> in the <b>Window
+      Manager</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      To test the new keyboard shortcuts, launch at least three
+      applications and press <kbd>Command + Tab</kbd> twice to ensure
+      that the selection moves from left to right.  Similarly, press
+      <kbd>Command + Shift + Tab</kbd> to ensure that the selection
+      moves from right to left.
+    </p>
+  </li>
+</ol>

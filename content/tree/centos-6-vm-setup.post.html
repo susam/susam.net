@@ -1,0 +1,681 @@
+<!-- date: 2016-02-17 -->
+<!-- title: CentOS 6 VM Setup -->
+<!-- tag: CentOS, Linux, VirtualBox, Technology, How-To -->
+<!-- uuid: 49ecffba-dd99-4c0f-96cf-573afa63d5b7 -->
+<!-- zone: alt -->
+<p>
+  This document records how I create a CentOS 6 virtual machine using
+  VirtualBox on a Windows or Debian host.
+</p>
+{{ toc }}
+<h2 id="install-virtualbox">Install VirtualBox</h2>
+<p>
+  On Windows, perform the following steps.
+</p>
+<ol>
+  <li>
+    Download VirtualBox for amd64 Windows hosts from
+    <a href="https://www.virtualbox.org/wiki/Downloads">www.virtualbox.org/wiki/Downloads</a>.
+  </li>
+  <li>
+    Run the installer.
+  </li>
+  <li>
+    Click <b>Next</b>.
+  </li>
+  <li>
+    Set <b>Location</b> to <code>X:\opt\VirtualBox</code>.
+    Click <b>Next</b>.
+  </li>
+  <li>
+    Deselect all options to create shortcuts or register file
+    associations.  Click <b>Next</b>.  Click <b>Yes</b>.  Click
+    <b>Install</b>.
+  </li>
+</ol>
+<p>
+  On Debian, run the following commands:
+</p>
+<pre><code>apt-get update
+apt-get install virtualbox</code></pre>
+<h2 id="configure-virtualbox">Configure VirtualBox</h2>
+<ol>
+  <li>
+    Run Oracle VM VirtualBox Manager.
+  </li>
+  <li>
+    Go to <b>File</b> &gt; <b>Preferences</b> &gt; <b>General</b>.
+  </li>
+  <li>
+    Set <b>Default Machine Folder</b> to <code>\vbox</code> or
+    <code>~/vbox</code>.  Click <b>OK</b>.
+  </li>
+</ol>
+<h2 id="create-centos-vm">Create CentOS VM</h2>
+<ol>
+  <li>
+    <p>
+      Download the CentOS 6 DVD1 ISO from
+      <a href="https://wiki.centos.org/Download">wiki.centos.org/Download</a>
+      and save it to <code>\pkg</code> or <code>~/pkg</code>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Run Oracle VM VirtualBox.  Click <b>New</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Set <b>Name and operating system</b> to <b>CentOS</b>.
+    </p>
+    <ul>
+      <li>
+        <b>Name</b>: <code>CentOS</code>
+      </li>
+      <li>
+        <b>Type</b>: <b>Linux</b>
+      </li>
+      <li>
+        <b>Version</b>: <b>Red Hat (64-bit)</b>
+      </li>
+    </ul>
+    <p>
+      Click <b>Next</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Set <b>Memory size</b> to <code>1024</code> MB.  Click
+      <b>Next</b>.  Click <b>Create</b>.  Click <b>Next</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Select <b>Fixed size</b>.  Click <b>Next</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Set the size of the virtual hard disk if required.  Click
+      <b>Create</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      After the machine is created, go to <b>Machine</b> &gt;
+      <b>Settings</b> &gt; <b>Storage</b> &gt; <b>Controller: IDE</b>
+      &gt; <b>Empty</b> &gt; <b>Optical Drive</b> &gt; Disc icon &gt;
+      <b>Choose Virtual Optical Disk File</b> and select the ISO file.
+      Click <b>OK</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Click <b>Start</b>.
+    </p>
+  </li>
+</ol>
+<h2 id="installation-notes">Installation Notes</h2>
+<p>
+  The following notes describe only those dialog boxes or entries that
+  require non-default inputs.
+</p>
+<ol>
+  <li>
+    <b>Disc Found</b>: Click <b>Skip</b> to skip the media test.
+  </li>
+  <li>
+    <b>Storage Device Warning</b>: Click <b>Yes, discard any data</b>.
+  </li>
+  <li>
+    <b>Hostname</b>: Set a short hostname, e.g. <code>centos</code>.
+  </li>
+  <li>
+    <b>Time zone</b>: <b>Asia/Kolkata</b>.
+  </li>
+  <li>
+    Select <b>Use All Space</b> and check <b>Review and modify
+    partitioning layout</b>.
+  </li>
+</ol>
+<h2 id="map-caps-lock-to-escape">Map Caps Lock to Escape</h2>
+<p>
+  Mapping the <kbd>Caps Lock</kbd> key to the <kbd>Escape</kbd> key on
+  the CentOS VM is necessary only if the GNOME desktop is going to be
+  accessed directly through the VirtualBox window.  If the desktop is
+  going to be accessed via VNC and <kbd>Caps Lock</kbd> is already
+  mapped to <kbd>Escape</kbd> on the host system, then this is not
+  required.
+</p>
+<ol>
+  <li>
+    <p>
+      Go to <b>System</b> &gt; <b>Preferences</b> &gt; <b>Startup
+      Applications</b> &gt; <b>Startup Programs</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Click the <b>Add</b> button.
+    </p>
+  </li>
+  <li>
+    <p>
+      Fill in the following fields.
+    </p>
+    <ul>
+      <li>
+        <b>Name</b>: <code>Uncap</code>
+      </li>
+      <li>
+        <b>Command</b>: <code>setxkbmap -option caps:escape</code>
+      </li>
+      <li>
+        <b>Comment</b>: <code>Map Caps Lock key to Escape key</code>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Click the <b>Add</b> button.
+    </p>
+  </li>
+  <li>
+    <p>
+      Log out of the GNOME desktop on the CentOS VM and log in again
+      for the key mapping to take effect.
+    </p>
+  </li>
+</ol>
+<h2 id="activate-networking">Activate Networking</h2>
+<p>
+  Configure the system to automatically activate networking.
+</p>
+<ol>
+  <li>
+    In the CentOS VM, edit
+    <code>/etc/sysconfig/network-scripts/ifcfg-eth0</code>.
+  </li>
+  <li>
+    Set the <code>ONBOOT</code> parameter to <code>YES</code>.
+  </li>
+  <li>
+    Save the file.
+  </li>
+</ol>
+<p>
+  The network should be active as soon as the file is saved.
+</p>
+<h2 id="set-up-guest-additions">Set Up Guest Additions</h2>
+<h3 id="install-guest-additions">Install Guest Additions</h3>
+<ol>
+  <li>
+    <p>
+      Open <b>Terminal</b> and log in as <code>root</code> with
+      the <code>su</code> command.
+    </p>
+  </li>
+  <li>
+    <p>
+      Install packages required to build VirtualBox Guest Additions
+      kernel modules.
+    </p>
+    <pre><code>yum install kernel kernel-devel gcc</code></pre>
+  </li>
+  <li>
+    <p>
+      If the above command leads to a kernel update, then reboot the
+      CentOS system to boot with the new kernel.
+    </p>
+  </li>
+  <li>
+    <p>
+      In the virtual machine window, go to <b>Devices</b> &gt;
+      <b>Insert Guest Additions CD Image</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      On the CentOS desktop, click <b>OK</b> to <b>Open Autorun
+      Prompt</b>.  Click <b>Run</b>.  Enter <b>Password for root</b>
+      and click <b>Authenticate</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      After the installation is complete, right-click the
+      <b>VBOXADDITIONS</b> CD on the CentOS desktop and select
+      <b>Eject</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      The installation creates a group named <code>vboxsf</code> that
+      becomes the group owner of any shared folder.  Add the desktop
+      user to the <code>vboxsf</code> group.
+    </p>
+    <pre><code>usermod -a -G vboxsf susam</code></pre>
+  </li>
+</ol>
+<h3 id="enable-bidirectional-clipboard-and-drag-n-drop">Enable Bidirectional Clipboard and Drag-n-Drop</h3>
+<ol>
+  <li>
+    Go to <b>Machine</b> &gt; <b>Settings</b> &gt; <b>General</b> &gt;
+    <b>Advanced</b>.
+  </li>
+  <li>
+    Set <b>Shared Clipboard</b> to <b>Bidirectional</b>.
+  </li>
+  <li>
+    Set <b>Drag'n'Drop</b> to <b>Bidirectional</b>.
+  </li>
+</ol>
+<h3 id="enable-shared-folders">Enable Shared Folders</h3>
+<ol>
+  <li>
+    Go to <b>Machine</b> &gt; <b>Settings</b> &gt; <b>Shared
+    Folders</b>.
+  </li>
+  <li>
+    Click the plus icon.
+  </li>
+  <li>
+    Set <b>Folder Path</b> to the path of the <code>pkg</code>
+    directory.
+  </li>
+  <li>
+    Select <b>Auto-mount</b>.  Select <b>Make Permanent</b>.  Click
+    <b>OK</b>.
+  </li>
+</ol>
+<h3 id="notes">Notes</h3>
+<ol>
+  <li>
+    Guest Additions installation can proceed
+    without <code>kernel-devel</code> and <code>gcc</code> packages
+    but such an installation would only install the Window System
+    drivers and X.Org Server modules.  The main guest additions module
+    would fail to build, so mouse integration, the shared clipboard,
+    drag'n'drop and shared folders would not work.
+  </li>
+  <li>
+    VirtualBox mounts shared folders with <code>root</code> as the
+    owner, <code>vboxsf</code> as the group owner and no permissions
+    for others.  Therefore, it is necessary to add the desktop user to
+    this group so that the user can access the shared folders.
+  </li>
+  <li>
+    The <code>vboxsf</code> group should be created and mouse pointer
+    integration should be active as soon as the installation of Guest
+    Additions is complete.
+  </li>
+  <li>
+    Higher screen resolution that adapts to the VM window size,
+    bidirectional clipboard and bidirectional drag-n-drop become
+    active after logging out of the desktop and logging in again.
+  </li>
+  <li>
+    The shared folder is mounted automatically after the CentOS system
+    reboots.
+  </li>
+</ol>
+<h2 id="simplify-vm-window">Simplify VM Window</h2>
+<ol>
+  <li>
+    Go to <b>View</b> &gt; <b>Status Bar</b>.  Deselect <b>Show Status
+    Bar</b>.
+  </li>
+  <li>
+    Go to <b>View</b> &gt; <b>Menu Bar</b>.  Deselect <b>Show Menu
+    Bar</b>.
+  </li>
+  <li>
+    Reboot the CentOS system to enable the Guest Additions features
+    set up in the previous section and to confirm that the VM window
+    remains minimal after a reboot.
+  </li>
+</ol>
+<h2 id="configure-terminal">Configure Terminal</h2>
+<ol>
+  <li>
+    <p>
+      Go to <b>Applications</b> &gt; <b>System Tools</b>.  Click
+      <b>Terminal</b> and drag it to the top panel to create an
+      application launcher.
+    </p>
+  </li>
+  <li>
+    <p>
+      Click on the <b>Terminal</b> application launcher in the top
+      panel.
+    </p>
+  </li>
+  <li>
+    <p>
+      Go to <b>Edit</b> &gt; <b>Profile Preferences</b>.
+    </p>
+  </li>
+  <li>
+    <p>
+      Go to the <b>General</b> tab.
+    </p>
+    <ul>
+      <li>
+        Deselect <b>Use the system fixed width font</b>.
+      </li>
+      <li>
+        Set <b>Font</b> to <b>Monospace 14</b>.
+      </li>
+      <li>
+        Deselect <b>Show menubar by default in new terminals</b>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Go to the <b>Title and Command</b> tab.
+    </p>
+    <ul>
+      <li>
+        <p>
+          Select <b>Run a custom command instead of my shell</b>.
+        </p>
+      </li>
+      <li>
+        <p>
+          Set <b>Custom command</b> to the following:
+        </p>
+        <pre><code>env TERM=xterm-256color /bin/bash</code></pre>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Go to the <b>Colors</b> tab.
+    </p>
+    <ul>
+      <li>
+        Deselect <b>Use colors from system theme</b>.
+      </li>
+      <li>
+        Set <b>Built-in schemes</b> to <b>White on black</b>.
+      </li>
+      <li>
+        Set <b>Palette</b> &gt; <b>Built-in schemes</b> to
+        <b>XTerm</b>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Go to the <b>Background</b> tab.
+    </p>
+    <ul>
+      <li>
+        Select <b>Transparent background</b>.
+      </li>
+      <li>
+        Drag the slider to the middle.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Go to the <b>Scrolling</b> tab.
+    </p>
+    <ul>
+      <li>
+        Set <b>Scrollbar is</b> to <b>disabled</b>.
+      </li>
+      <li>
+        Set <b>Scrollback</b> to <b>Unlimited</b>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Click <b>Close</b>.
+    </p>
+  </li>
+</ol>
+<h2 id="set-up-tmux">Set Up tmux</h2>
+<p>
+  Open a shell as <code>root</code> and enter the following commands:
+</p>
+<pre><code>mkdir -p ~/pkg
+cd ~/pkg
+
+yum -y install ncurses-devel
+
+wget https://github.com/libevent/libevent/releases/download/release-2.0.22-stable/libevent-2.0.22-stable.tar.gz
+tar -xvzf libevent-2.0.22-stable.tar.gz
+cd libevent-2.0.22-stable
+./configure
+make -j 4
+make install
+cd ..
+
+wget https://github.com/tmux/tmux/releases/download/2.1/tmux-2.1.tar.gz
+tar -xvzf tmux-2.1.tar.gz
+cd tmux-2.1
+./configure LDFLAGS="-Wl,-rpath,/usr/local/lib"
+make -j 4
+make install</code></pre>
+<h2 id="set-up-rlwrap">Set Up rlwrap</h2>
+<p>
+  Open a shell as <code>root</code> and enter the following commands:
+</p>
+<pre><code>yum -y install readline-devel
+
+mkdir -p ~/pkg
+cd ~/pkg
+
+wget http://utopia.knoware.nl/~hlub/uck/rlwrap/rlwrap-0.42.tar.gz
+tar -xvzf rlwrap-0.42.tar.gz
+cd rlwrap-0.42
+./configure
+make
+make install</code></pre>
+<h2 id="configure-nautilus">Configure Nautilus</h2>
+<ol>
+  <li>
+    Go to <b>Places</b> &gt; <b>Home Folder</b> to launch Nautilus.
+  </li>
+  <li>
+    In Nautilus, go to <b>Edit</b> &gt; <b>Preferences</b> &gt;
+    <b>Behaviour</b>.
+  </li>
+  <li>
+    Select <b>Always open in browser windows</b>.
+  </li>
+  <li>
+    Click <b>Close</b>.
+  </li>
+</ol>
+<h2 id="set-up-packages">Set Up Packages</h2>
+<p>
+  Open a shell as <code>root</code> and enter the following commands:
+</p>
+<pre><code>yum install git vim-X11</code></pre>
+<h2 id="set-up-home-directory">Set Up Home Directory</h2>
+<ol>
+  <li>
+    <p>
+      On the CentOS VM, enter the following commands:
+    </p>
+    <pre><code>mkdir -p ~/src
+cd ~/src
+
+git clone https://github.com/susam/dotfiles
+cd dotfiles
+./setup</code></pre>
+  </li>
+  <li>
+    <p>
+      Add the desired aliases to <code>~/.bashrc</code>.  Here is an
+      example.
+    </p>
+    <pre><code>alias vi=gvim
+echo Shell environment is set. &gt;&amp;2</code></pre>
+  </li>
+  <li>
+    <p>
+      Configure Git.
+    </p>
+    <pre><code>git config --global user.name "Susam Pal"
+git config --global user.email susam@susam.in
+git config --global push.default simple
+git config --global credential.helper 'cache --timeout=86400'
+git config --global alias.alog "log --all --decorate"
+git config --global alias.glog "log --graph --decorate"
+git config --global alias.xlog "log --all --decorate --graph"</code></pre>
+  </li>
+</ol>
+<h2 id="configure-remote-connections">Configure Remote Connections</h2>
+<h3 id="set-up-internal-network-adapter">Set Up Internal Network Adapter</h3>
+<p>
+  Enable connectivity among VMs.
+</p>
+<ol>
+  <li>
+    <p>
+      Shut down the CentOS operating system in the virtual machine.
+    </p>
+  </li>
+  <li>
+    <p>
+      In Oracle VM VirtualBox Manager, go to <b>Machine</b> &gt;
+      <b>Settings</b> &gt; <b>Network</b> &gt; <b>Adapter 2</b>.
+    </p>
+    <ul>
+      <li>
+        Select <b>Enable Network Adapter</b>.
+      </li>
+      <li>
+        Set <b>Attached to</b> to <b>Internal Network</b>.
+      </li>
+      <li>
+        Click <b>OK</b>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Start the CentOS virtual machine.
+    </p>
+  </li>
+  <li>
+    <p>
+      In the CentOS VM, edit
+      <code>/etc/sysconfig/network-scripts/ifcfg-eth1</code>.
+    </p>
+    <pre><code>DEVICE=eth1
+TYPE=Ethernet
+ONBOOT=yes
+BOOTPROTO=none
+NM_CONTROLLED=no
+IPADDR=192.168.0.2
+NETMASK=255.255.255.0</code></pre>
+    <p>
+      Use a unique IP address for the <code>IPADDR</code> parameter.
+    </p>
+  </li>
+</ol>
+<h3 id="set-up-host-only-adapter">Set Up Host-Only Adapter</h3>
+<p>
+  Enable connectivity from the host system to the CentOS VM.
+</p>
+<ol>
+  <li>
+    <p>
+      Shut down the CentOS operating system in the virtual machine.
+    </p>
+  </li>
+  <li>
+    <p>
+      In Oracle VM VirtualBox Manager, go to <b>Machine</b> &gt;
+      <b>Settings</b> &gt; <b>Network</b> &gt; <b>Adapter 2</b>.
+    </p>
+    <ul>
+      <li>
+        Select <b>Enable Network Adapter</b>.
+      </li>
+      <li>
+        Set <b>Attached to</b> to <b>Host-only Adapter</b>.
+      </li>
+      <li>
+        Click <b>OK</b>.
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>
+      Start the CentOS virtual machine.
+    </p>
+  </li>
+</ol>
+<p>
+  The Host-Only Adapter has never worked for me on a VPN.
+</p>
+<h3 id="set-up-remote-desktop">Set Up Remote Desktop</h3>
+<p>
+  Enable remote desktop connectivity.
+</p>
+<ol>
+  <li>
+    Log in to the CentOS desktop.
+  </li>
+  <li>
+    Go to <b>System</b> &gt; <b>Preferences</b> &gt; <b>Remote
+    Desktop</b>.
+  </li>
+  <li>
+    Select <b>Sharing</b> &gt; <b>Allow other users to view your
+    desktop</b>.
+  </li>
+  <li>
+    Deselect <b>Security</b> &gt; <b>You must confirm each access to
+    this machine</b>.
+  </li>
+  <li>
+    Select <b>Require the user to enter this password</b>.
+  </li>
+  <li>
+    Set a password.
+  </li>
+  <li>
+    Click <b>Close</b>.
+  </li>
+</ol>
+<h2 id="increase-screen-lock-timeout">Increase Screen Lock Timeout</h2>
+<p>
+  GNOME locks the desktop after it has been idle for 5 minutes.  The
+  idle duration before the desktop locks can be increased.
+</p>
+<ol>
+  <li>
+    Go to <b>System</b> &gt; <b>Preferences</b> &gt;
+    <b>Screensaver</b>.
+  </li>
+  <li>
+    Set <b>Regard the computer as idle after</b> to the desired time by
+    dragging the slider.
+  </li>
+</ol>
+<h2 id="install-adobe-flash-player-for-firefox">Install Adobe Flash Player for Firefox</h2>
+<p>
+  Enter the following commands to install Adobe Flash Player for
+  Firefox:
+</p>
+<pre><code>mkdir -p ~/pkg
+cd ~/pkg
+wget https://fpdownload.adobe.com/get/flashplayer/pdc/11.2.202.632/install_flash_player_11_linux.x86_64.tar.gz
+mkdir flash
+tar -xvzf install_flash_player_11_linux.x86_64.tar.gz -C flash
+mv flash/libflashplayer.so ~/.mozilla/plugins</code></pre>
+<p>
+  After the installation is complete, restart Firefox and go to
+  <a href="https://www.adobe.com/software/flash/about/">www.adobe.com/software/flash/about/</a>
+  to check if Flash Player detects version information successfully.
+</p>
