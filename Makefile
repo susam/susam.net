@@ -12,7 +12,7 @@ help:
 	@echo '  rm                Uninstall live website.'
 	@echo '  cu                Pull and deploy content updates.'
 	@echo '  restart           Restart Nginx and the form service.'
-	@echo '  check-form-live   Check forms on the live website.'
+	@echo '  chk-form-live     Check forms on the live website.'
 	@echo
 	@echo 'Monitoring targets to run on live server:'
 	@echo '  follow-log        Follow access logs on live server.'
@@ -53,6 +53,7 @@ help:
 	@echo
 	@echo 'Development targets:'
 	@echo '  clean             Clean temporary files.'
+	@echo '  gc                Clean git repository.'
 	@echo '  opt               Create directories at /opt for testing.'
 	@echo '  loop              Run a loop to create website directory repeatedly.'
 	@echo '  lsc               List comment counts in descending order.'
@@ -71,9 +72,9 @@ help:
 	@echo '  chk               Run source checks suitable before push.'
 	@echo '  tidy              Run HTML Tidy on the generated website.'
 	@echo '  xmllint           Run XML Linter on the generated website.'
-	@echo '  check-links       Check links in a locally running website.'
-	@echo '  check-form-rate   Check live form rate limiting from any host.'
-	@echo '  check-form-dev    Check forms in the local dev environment.'
+	@echo '  chk-links         Check links in a locally running website.'
+	@echo '  chk-form-rate     Check live form rate limiting from any host.'
+	@echo '  chk-form-dev      Check forms in the local dev environment.'
 	@echo
 	@echo 'Default target:'
 	@echo '  help              Show this help message.'
@@ -149,8 +150,8 @@ restart:
 	systemctl restart nginx form
 	systemctl --no-pager status nginx form
 
-check-form-live: checkroot
-	make check-form URL=https://susam.net/ SLEEP=15
+chk-form-live: checkroot
+	make chk-form URL=https://susam.net/ SLEEP=15
 
 checkroot:
 	@echo Checking if current user is root ...
@@ -178,9 +179,9 @@ follow-visit:
 	if ! [ -f /tmp/lines.txt ]; then echo 0 > /tmp/lines.txt; fi
 	tally=0; \
 	while true; do \
-	  make -s cache-visits FILE=/var/log/nginx/access.log; \
+	  make -s cache-visits FILE=/var/log/nginx/access.log TYPE=day; \
 	  prev_lines=$$(cat /tmp/lines.txt); \
-	  curr_lines=$$(wc -l < /tmp/visits.txt); \
+	  curr_lines=$$(wc -l < /tmp/day-visits.txt); \
 	  echo "$$curr_lines" > /tmp/lines.txt; \
 	  if [ "$$curr_lines" -lt "$$prev_lines" ]; then \
 	    prev_lines=0; \
@@ -189,7 +190,7 @@ follow-visit:
 	  if [ "$$curr_lines" -ne "$$prev_lines" ]; then \
 	    tally=0; \
 	    echo; \
-	    tail -n +"$$(( $$prev_lines + 1 ))" /tmp/visits.txt; \
+	    tail -n +"$$(( $$prev_lines + 1 ))" /tmp/day-visits.txt; \
 	    echo; \
 	    echo "[$$(date +"%Y-%m-%d %H:%M:%S")] new visits: $$curr_lines - $$prev_lines = $$(( $$curr_lines - $$prev_lines ))"; \
 	  else \
@@ -201,10 +202,10 @@ follow-visit:
 	done
 
 top-visit-get: lazy-cache-visits
-	grep -o 'GET /[^ ]*' /tmp/visits.txt | sort | uniq -c | sort -nr | nl | less
+	grep -o 'GET /[^ ]*' /tmp/full-visits.txt | sort | uniq -c | sort -nr | nl | less
 
 top-visit-ref: lazy-cache-visits
-	awk '{print $$11}' /tmp/visits.txt | grep -vE '^"https?://susam\.net/?' | sort | uniq -c | sort -nr | nl | less
+	awk '{print $$11}' /tmp/full-visits.txt | grep -vE '^"https?://susam\.net/?' | sort | uniq -c | sort -nr | nl | less
 
 top-get:
 	sudo zgrep ' 200 ' /var/log/nginx/access.log* | grep -o 'GET /[^ ]*' | sort | uniq -c | sort -nr | nl | less
@@ -228,24 +229,24 @@ grepd:
 
 grepv: lazy-cache-visits
 	[ -n "$$re" ]
-	sudo grep -h $(re) /tmp/visits.txt
+	sudo grep -h $(re) /tmp/full-visits.txt
 
 filter-visitors:
 	grep -E 'GET /(favicon\.png|favicon\.ico|feed\.xsl|css) .* "https://susam\.net/' | awk '{print $$1}' | sort -u
 
 filter-visits:
-	sudo zgrep -f /tmp/visitors.txt | grep -vE '\.(css|js|ico|png|jpg|gif|ttf|woff|xml|xsl)'
+	sudo zgrep -f /tmp/$(TYPE)-visitors.txt | grep -vE '\.(css|js|ico|png|jpg|gif|ttf|woff|xml|xsl)'
 
 lazy-cache-visits:
-	if [ -f /tmp/visits.txt ]; then echo Visits already cached; \
-	else make cache-visits FILE=/var/log/nginx/access.log*; fi
+	if [ -f /tmp/full-visits.txt ]; then echo Visits already cached; \
+	else make cache-visits FILE='/var/log/nginx/access.log*' TYPE=full; fi
 
 cache-visits:
-	sudo zgrep -h ' 200 ' $(FILE) | grep -vE "$(BOT_RE)" | make filter-visitors > /tmp/visitors.txt
-	sudo zgrep -h ' 200 ' $(FILE) | grep -vE "$(BOT_RE)" | make filter-visits > /tmp/visits.txt
+	sudo zgrep -h ' 200 ' $(FILE) | grep -vE "$(BOT_RE)" | make -s filter-visitors > /tmp/$(TYPE)-visitors.txt
+	sudo zgrep -h ' 200 ' $(FILE) | grep -vE "$(BOT_RE)" | make -s filter-visits > /tmp/$(TYPE)-visits.txt
 
 clean-visits:
-	rm -f /tmp/visitors.txt /tmp/visits.txt
+	rm -f /tmp/full-visitors.txt /tmp/full-visits.txt
 
 ls:
 	ls -l /opt/data/form/*.txt | less -F
@@ -297,7 +298,7 @@ cc:
 	git remote add origin git@github.com:susam/$(FQDN).git
 	git remote -v
 	git fetch
-	git push origin main
+	git push -u origin main
 	git push cc main --tags
 	git push -fu origin cu
 	git push -f cc cu
@@ -393,6 +394,11 @@ clean:
 clear: clean
 	rm -rf _site/ _ref/
 
+gc:
+	du -sh .git
+	git gc --prune=now
+	du -sh .git
+
 opt:
 	sudo mkdir -p /opt/data/form/ /opt/log/form/
 	sudo cp raw/opt.lisp /opt/data/form/opt.lisp
@@ -459,7 +465,7 @@ ls-tag:
 # Checks To Run In Development Environment
 # ----------------------------------------
 
-check-form-rate:
+chk-form-rate:
 	n=0; while [ $$n -le 60 ]; do printf "$$n $$(date +%H:%M:%S) "; \
 	curl -sSI https://susam.net/form/ | head -n 1; n=$$(( $$n + 1 )); \
 	sleep 1; done
@@ -470,17 +476,17 @@ test:
 
 chk: \
   cvsplit \
-  check-abbrev-spacing \
-  check-sentence-spacing \
-  check-bre-respectively \
-  check-copyright \
-  check-entities \
-  check-tex-site \
-  check-newline \
-  check-nginx \
-  check-pre \
-  check-quote \
-  check-rendering \
+  chk-abbrev-spacing \
+  chk-sentence-spacing \
+  chk-bre-respectively \
+  chk-copyright \
+  chk-entities \
+  chk-tex-site \
+  chk-newline \
+  chk-nginx \
+  chk-pre \
+  chk-quote \
+  chk-rendering \
   tidy \
   xmllint
 
@@ -522,7 +528,7 @@ cat-all-text:
 	  -exec cat {} + > /tmp/cat
 
 # Check that mid-sentence abbrevations are followed by a single space.
-check-abbrev-spacing: cat-all-text
+chk-abbrev-spacing: cat-all-text
 	sed ' \
 	  s/, and Hello World, from the future\.  freenode is/x/g; \
 	  s/IRC\.  freenode is FOSS\.  freenode is freedom\./x/g; \
@@ -531,7 +537,7 @@ check-abbrev-spacing: cat-all-text
 	grep -En '\. {2,}[a-z]' /tmp/tr | tee /tmp/err || true
 	! [ -s /tmp/err ] && echo "$@: PASS" || (echo "$@: ERROR" && false)
 
-check-sentence-spacing: cat-all-text
+chk-sentence-spacing: cat-all-text
 	awk '{printf "%s  ", $$0}' /tmp/cat | \
 	sed -e " \
 	  s/  *'On Painting': '[^']*'/x/g; \
@@ -577,18 +583,18 @@ check-sentence-spacing: cat-all-text
 	! [ -s /tmp/err ] && echo "$@: PASS" || (echo "$@: ERROR" && false)
 
 # Ensure there is no comma before 'respectively'.
-check-bre-respectively: cat-my-text
+chk-bre-respectively: cat-my-text
 	tr -s ' \n' ' ' < /tmp/cat | grep -Ei ', respectively' > /tmp/err || true
 	grep -Eino '.{0,30}, respectively.{0,30}|$$)' /tmp/err || true
 	@! [ -s /tmp/err ] && echo "$@: PASS" || (echo "$@: ERROR" && false)
 
 # Ensure copyright footers have the current year.
-check-copyright:
+chk-copyright:
 	grep -q "&copy; 2005-$$(date +"%Y") Susam Pal" content/tree/cv.html content/tree/foss.html
 	@echo Done; echo
 
 # Ensure special HTML symbols do not occur without being encoded as entities.
-check-entities:
+chk-entities:
 	find content -name '*.html' -exec cat {} + | \
 	sed -e '\
 	  /<script>/,/<\/script>/d; \
@@ -615,7 +621,7 @@ check-entities:
 #
 # For example, '\).'  and '\)?'  are not permitted in the generated
 # website.  However, '\)</td>', '\)}', and '\)rd' are permitted.
-check-tex-site: dist
+chk-tex-site: dist
 	find _site -name '*.html' \
 	  ! -path '_site/nq.html' \
 	  -exec cat {} + | \
@@ -633,7 +639,7 @@ check-tex-site: dist
 	! [ -s /tmp/err ] && echo "$@: PASS" || (echo "$@: ERROR" && false)
 
 # Ensure '<br>', '\[' and '\]' are followed by newline.
-check-newline:
+chk-newline:
 	find content -name '*.html' \
 	  ! -path 'content/tree/nq.html' \
 	  -exec cat {} + | \
@@ -653,7 +659,7 @@ check-newline:
 # short-lived because it only runs during initial setup to enable
 # domain validation while generating the TLS certificate for the HTTPS
 # site.
-check-nginx:
+chk-nginx:
 	sed -n '1,/limit_req_status/p' etc/nginx/http.susam.net > /tmp/http.susam.net
 	sed -n '1,/limit_req_status/p' etc/nginx/https.susam.net > /tmp/https.susam.net
 	diff -u /tmp/http.susam.net /tmp/https.susam.net
@@ -663,7 +669,7 @@ check-nginx:
 	echo "$@: PASS"
 
 # Check that <pre> elements contain <code> or <samp> elements.
-check-pre:
+chk-pre:
 	find content -name '*.html' \
 	  ! -path 'content/tree/cm/eql.disc.html' \
 	  ! -path 'content/tree/cfrs.html' \
@@ -679,13 +685,13 @@ check-pre:
 	! [ -s /tmp/err ] && echo "$@: PASS" || (echo "$@: ERROR" && false)
 
 # Ensure curly quotes do not occur.
-check-quote:
+chk-quote:
 	grep -r '[‘’“”]'  content; [ $$? = 1 ]
 	echo "$@: PASS"
 
 # Ensure there are no stray template placeholders in the generated
 # website.
-check-rendering:
+chk-rendering:
 	grep -r --include '*.html' --include '*.xml' --include '*.css' '{{' _site; [ $$? = 1 ]
 	echo "$@: PASS"
 
@@ -713,17 +719,17 @@ xmllint: dist
 	done
 	@echo Done; echo
 
-check-links:
+chk-links:
 	@echo "NOTE: Ensure 'make run-site-deep' is running before running this target"; echo
 	sed -i .bkp 's/$${jsURL}/wander.js/' _site/foo/bar/baz/qux/_site/wander/index.html
 	-wget -r -l 0 --spider -nd -nv http://localhost:8000/ -o run.log
 	grep -B1 broken run.log
 	@echo Done; echo
 
-check-form-dev:
-	make check-form URL=http://localhost:4242/ SLEEP=0
+chk-form-dev:
+	make chk-form URL=http://localhost:4242/ SLEEP=0
 
-check-form:
+chk-form:
 	rm -f /opt/data/form/comment_* /opt/data/form/subscribe_* /opt/data/form/unsubscribe_*
 	# Comment checks
 	# --------------

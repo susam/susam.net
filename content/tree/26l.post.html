@@ -53,15 +53,13 @@
   To make good use of this vertical space, I have recently begun using
   the following snippet to make the chapter headings more compact.
 </p>
-<pre>
-<code>\makeatletter
+<pre><code>\makeatletter
 \patchcmd{\@makechapterhead}{50\p@}{-40pt}{}{}
 \patchcmd{\@makechapterhead}{20\p@}{10pt}{}{}
 \patchcmd{\@makechapterhead}{40\p@}{20pt}{}{}
 \patchcmd{\@makeschapterhead}{50\p@}{-40pt}{}{}
 \patchcmd{\@makeschapterhead}{40\p@}{20pt}{}{}
-\makeatother</code>
-</pre>
+\makeatother</code></pre>
 <p>
   The first three patches to <code>\@makechapterhead</code> reduce the
   space before the chapter number, between the chapter number and
